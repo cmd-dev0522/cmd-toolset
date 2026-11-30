@@ -104,8 +104,8 @@ class ClassicManagerAndEngineTests(unittest.IsolatedAsyncioTestCase):
             )
             status = str(app.query_one("#engine-health", Static).render())
             self.assertIn("KIRI", status)
-            self.assertIn("experimental", status)
-            self.assertIn("not automatically installed", status)
+            self.assertIn("reviewed AUR packages", status)
+            self.assertIn("not installation", status)
             engine.value = "kiri+podman"
             await pilot.pause()
             self.assertEqual(engine.value, "kiri+podman")

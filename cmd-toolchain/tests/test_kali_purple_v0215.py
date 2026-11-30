@@ -155,19 +155,20 @@ class PurpleTUITests(unittest.IsolatedAsyncioTestCase):
             Settings(kali_purple_tools=["python3-dfdatetime"]),
             _test_callback=lambda app:app)
 
-    async def test_one_selector_not_141_checkboxes_and_summary(self):
+    async def test_bounded_rows_not_141_checkboxes_and_summary(self):
         app=self.create()
         async with app.run_test(size=(132,47)) as pilot:
             await pilot.pause()
             app.switch_section(app.TAB_IDS.index("tab-security"))
             await pilot.pause()
             self.assertTrue(app.query("#kali-purple-panel"))
-            self.assertTrue(app.query_one("#kali-toggle",Checkbox).value)
-            self.assertEqual(len(app.query("#kali-toggle")),1)
+            slot = next(k for k,v in app._kali_row_tools["kali"].items() if v=="python3-dfdatetime")
+            self.assertTrue(app.query_one(f"#kali-row-{slot}",Checkbox).value)
+            self.assertEqual(len(app.query("#kali-list Checkbox")),14)
             app.query_one("#kali-group",Select).value="recover"
             await pilot.pause()
             self.assertNotIn(app._kali_current,app._kali_selected)
-            app.query_one("#kali-toggle",Checkbox).value=True
+            app.query_one("#kali-row-0",Checkbox).value=True
             await pilot.pause()
             self.assertIn(app._kali_current,app._kali_selected)
             app.switch_section(app.TAB_IDS.index("tab-stages"))
@@ -176,13 +177,11 @@ class PurpleTUITests(unittest.IsolatedAsyncioTestCase):
             await pilot.pause()
             # Textual mounts newly filtered stage details asynchronously.
             await pilot.pause()
-            self.assertEqual(app.query_one("#summary-kali-tool",Select).value,
-                             "python3-dfdatetime")
-            self.assertTrue(app.query_one("#summary-kali-toggle",Checkbox).value)
+            slot = next(k for k,v in app._kali_row_tools["summary-kali"].items() if v=="python3-dfdatetime")
+            self.assertTrue(app.query_one(f"#summary-kali-row-{slot}",Checkbox).value)
             app.query_one("#summary-kali-group",Select).value="recover"
             await pilot.pause()
-            self.assertNotEqual(app.query_one("#summary-kali-tool",Select).value,
-                                "python3-dfdatetime")
+            self.assertNotIn("python3-dfdatetime", app._kali_row_tools["summary-kali"].values())
 
     async def test_f5_includes_reviewed_source_and_deferred(self):
         app=self.create()

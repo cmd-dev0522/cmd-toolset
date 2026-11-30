@@ -57,7 +57,9 @@ class AthenaProvisionTests(unittest.TestCase):
             verify_blackarch(b"#!/bin/bash\necho changed\n")
 
     def test_plan_never_downloads_or_runs_root_commands(self):
-        with (patch("cmd_toolchain.athena_provision.fetch_verified") as fetch,
+        with (patch("cmd_toolchain.cyber_roles.configured_repo_names", return_value=["core", "extra"]),
+              patch("cmd_toolchain.cyber_roles.plan_roles", side_effect=lambda names: plan_roles(names, which=lambda name: None if name == "cyber-toolkit" else "/usr/bin/" + name)),
+              patch("cmd_toolchain.athena_provision.fetch_verified") as fetch,
               patch("cmd_toolchain.athena_provision.subprocess.run") as runner):
             preview = install_roles(["web", "blue"], apply=False)
             self.assertFalse(preview["executed"])
@@ -194,7 +196,8 @@ class LayoutAndF5Tests(unittest.IsolatedAsyncioTestCase):
 
     async def test_f5_roles_preview_shows_full_upgrade_without_execution(self):
         app = self.make_app(Settings(athena_roles=["blue"]))
-        with patch("cmd_toolchain.athena_provision.apply_athena_roles") as apply:
+        with (patch("cmd_toolchain.cyber_roles.configured_repo_names", return_value=["core", "extra"]),
+              patch("cmd_toolchain.athena_provision.apply_athena_roles") as apply):
             async with app.run_test(size=(126, 43)) as pilot:
                 await pilot.pause()
                 app.action_install_now()

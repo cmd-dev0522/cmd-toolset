@@ -135,8 +135,9 @@ class CuratedUIV0210Tests(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(app.query("#summary-general"))
             self.assertTrue(app.query("#summary-stage-filter"))
             self.assertTrue(app.query("#summary-group-filter"))
-            self.assertEqual(len(app._summary_pkg_mirrors),
-                             len(app.catalog_records))
+            self.assertEqual(len(app._summary_pkg_mirrors), 0)
+            app.query_one("#summary-stage-filter", Select).value = "native_packages"
+            await pilot.pause()
             app.query_one("#summary-stage-filter", Select).value = "services"
             app.query_one("#summary-group-filter", Select).value = "server"
             await pilot.pause()
@@ -144,7 +145,7 @@ class CuratedUIV0210Tests(unittest.IsolatedAsyncioTestCase):
                 "#summary-pkg-native__postgresql", Checkbox).display)
             self.assertFalse(app.query_one(
                 "#summary-pkg-native__git", Checkbox).display)
-            app.query_one("#summary-stage-filter", Select).value = "all"
+            app.query_one("#summary-stage-filter", Select).value = "integrations"
             app.query_one("#summary-group-filter", Select).value = "all"
             await pilot.pause()
             original = app.query_one("#feature-pixi", Checkbox)
@@ -180,6 +181,9 @@ class CuratedUIV0210Tests(unittest.IsolatedAsyncioTestCase):
                 native_id, key = next(iter(app._plan_only_catalog_ids.items()))
                 app.query_one("#" + native_id, Checkbox).value = True
                 app.switch_section(app.TAB_IDS.index("tab-stages"))
+                await pilot.pause()
+                stage = next(stage for stage, notes in app._summary_stage_notes.items() if any(token == key for _, _, token in notes))
+                app.query_one("#summary-stage-filter", Select).value = stage
                 await pilot.pause()
                 mirrors = [wid for wid, token in
                            app._summary_special_controls.items() if token == key]

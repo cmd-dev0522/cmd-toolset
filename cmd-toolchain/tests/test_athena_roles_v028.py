@@ -64,7 +64,8 @@ class AthenaRolesModelTests(unittest.TestCase):
                 apply.assert_not_called()
 
     def test_preview_is_never_executed(self):
-        with patch("cmd_toolchain.cyber_roles.subprocess.run") as runner:
+        with (patch("cmd_toolchain.cyber_roles.configured_repo_names", return_value=["core", "extra"]),
+              patch("cmd_toolchain.cyber_roles.subprocess.run") as runner):
             info = install_roles(["blue"], apply=False)
             self.assertFalse(info["executed"])
             self.assertTrue(info["automatically_enables_repositories"])

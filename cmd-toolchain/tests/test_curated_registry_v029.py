@@ -175,9 +175,11 @@ class CuratedTUITests(unittest.IsolatedAsyncioTestCase):
             self.assertFalse(app.query("#summary-pkg-native__git"))
             app.switch_section(app.TAB_IDS.index("tab-stages"))
             await pilot.pause()
+            app.query_one("#summary-stage-filter", Select).value = "native_packages"
+            await pilot.pause()
             mirrors = [x for x in app.query(Checkbox)
                        if x.id and x.id.startswith("summary-pkg-")]
-            self.assertEqual(len(mirrors), len(app.catalog_records))
+            self.assertEqual(len(mirrors), sum(r.stage == "native_packages" for r in app.catalog_records))
             source = app.query_one("#pkg-native__git", Checkbox)
             mirror = app.query_one("#summary-pkg-native__git", Checkbox)
             mirror.value = True
@@ -188,7 +190,11 @@ class CuratedTUITests(unittest.IsolatedAsyncioTestCase):
             self.assertFalse(mirror.value)
             summary = app.query_one("#stage-summary-count", Static)
             self.assertIn("curated packages", str(summary.render()))
+            app.query_one("#summary-stage-filter", Select).value = "containers"
+            await pilot.pause()
             self.assertTrue(app.query("#summary-extra-containers-0"))
+            app.query_one("#summary-stage-filter", Select).value = "all"
+            await pilot.pause()
             app.query_one("#stage-search",Input).value="postgresql"
             await pilot.pause()
             self.assertTrue(app.query_one("#summary-pkg-native__postgresql",Checkbox).display)

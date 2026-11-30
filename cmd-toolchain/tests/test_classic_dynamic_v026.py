@@ -151,8 +151,9 @@ class TestClassicDynamicUI(unittest.IsolatedAsyncioTestCase):
             app.selected_package_names=lambda: ["mise","missingpkg"]
             app.run_command("plan")
             self.assertIn("INSTALL 1 NOT INSTALLED",str(app.query_one("#status",Static).render()))
-            app.action_install_now()
-            await pilot.pause()
+            with patch("cmd_toolchain.installation_pipeline.available_sync_packages", return_value={"missingpkg"}):
+                app.action_install_now()
+                await pilot.pause()
             self.assertEqual(app.screen.__class__.__name__,"ConfirmInstall")
             self.assertTrue(any("missingpkg" in item for item in app.screen.packages))
             await pilot.click("#confirm-cancel")
