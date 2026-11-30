@@ -65,3 +65,14 @@ class BundleTests(unittest.TestCase):
             self.assertIn("name: sample-tracking", (Path(r[0]["path"])/"SKILL.md").read_text())
             self.assertIn("name: sample", (stage/"content/SKILL.md").read_text())
             self.assertTrue(b.status(self.home,"agents")[0]["installed"])
+
+    def test_alias_adapts_agent_metadata(self):
+        stage=self.stage()
+        content=stage/"content"
+        (content/"agents").mkdir()
+        (content/"agents/openai.yaml").write_text('interface:\n  display_name: "Handoff"\n  default_prompt: "Use $sample to continue"\n')
+        row=dict(self.row,name="sample-tracking",alias_from="sample")
+        files=b.adapted_files(content,row)
+        self.assertIn(b"$sample-tracking",files["agents/openai.yaml"])
+        self.assertIn(b'Handoff Tracking',files["agents/openai.yaml"])
+        self.assertIn(b'$sample to', (content/"agents/openai.yaml").read_bytes())

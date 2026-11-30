@@ -108,6 +108,10 @@ if [[ "$mode" = rollback ]]; then
     echo "Rolled back to $prev"; exit
 fi
 
+# Preserve an opted-in shared skill runtime across ordinary upgrades.
+if [[ -f "$prefix/current/cmd-toolchain/.skill-runtimes/.ready" ]]; then
+    with_skill_runtimes=true
+fi
 sha="$(git -C "$root" rev-parse HEAD)"
 relative="releases/$sha"
 release="$prefix/$relative"
