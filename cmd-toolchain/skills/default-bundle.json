@@ -1,0 +1,202 @@
+[
+  {
+    "source": "caveman",
+    "path": "skills/caveman",
+    "name": "caveman"
+  },
+  {
+    "source": "cli-anything",
+    "path": "cursor-plugin/skills/cli-anything-generator",
+    "name": "cli-anything-generator"
+  },
+  {
+    "source": "fast-anything",
+    "path": "skills/fast-anything",
+    "name": "fast-anything"
+  },
+  {
+    "source": "find-skills",
+    "path": "skills/find-skills",
+    "name": "find-skills"
+  },
+  {
+    "source": "handoff-tracking",
+    "path": "skills/handoff",
+    "name": "handoff-tracking"
+  },
+  {
+    "source": "humanizer",
+    "path": ".",
+    "name": "humanizer"
+  },
+  {
+    "source": "karpathy-skills",
+    "path": "skills/karpathy-guidelines",
+    "name": "karpathy-guidelines"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/engineering/implement-spec",
+    "name": "implement-spec"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/engineering/wayfinder",
+    "name": "wayfinder"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/engineering/improve-codebase-architecture",
+    "name": "improve-codebase-architecture"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/engineering/domain-modeling",
+    "name": "domain-modeling"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/productivity/to-questionnaire",
+    "name": "to-questionnaire"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/engineering/to-spec",
+    "name": "to-spec"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/engineering/prototype",
+    "name": "prototype"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/engineering/codebase-design",
+    "name": "codebase-design"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/engineering/research",
+    "name": "research"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/engineering/triage",
+    "name": "triage"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/engineering/grill-with-docs",
+    "name": "grill-with-docs"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/engineering/to-tickets",
+    "name": "to-tickets"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/productivity/wait-what",
+    "name": "wait-what"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/engineering/pr",
+    "name": "pr"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/engineering/tdd",
+    "name": "tdd"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/engineering/retro",
+    "name": "retro"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/engineering/code-review",
+    "name": "code-review"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/engineering/ask-matt",
+    "name": "ask-matt"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/engineering/implement",
+    "name": "implement"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/productivity/grill-me",
+    "name": "grill-me"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/productivity/handoff",
+    "name": "handoff"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/productivity/writing-for-agents",
+    "name": "writing-for-agents"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/engineering/wizard",
+    "name": "wizard"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/engineering/setup-matt-pocock-skills",
+    "name": "setup-matt-pocock-skills"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/engineering/diagnosing-bugs",
+    "name": "diagnosing-bugs"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/productivity/grilling",
+    "name": "grilling"
+  },
+  {
+    "source": "matt-pocock-skills",
+    "path": "skills/productivity/teach",
+    "name": "teach"
+  },
+  {
+    "source": "ponytail",
+    "path": "skills/ponytail",
+    "name": "ponytail"
+  },
+  {
+    "source": "rea",
+    "path": ".agents/skills/reverse-engineer-anything",
+    "name": "reverse-engineer-anything"
+  },
+  {
+    "source": "safe-anything",
+    "path": "skills/safe-anything",
+    "name": "safe-anything"
+  },
+  {
+    "source": "skill-creator",
+    "path": "skills/skill-creator",
+    "name": "skill-creator"
+  },
+  {
+    "source": "understand-anything",
+    "path": "understand-anything-plugin/skills/understand",
+    "name": "understand"
+  },
+  {
+    "source": "unslop",
+    "path": "pstack/skills/unslop",
+    "name": "unslop"
+  }
+]
