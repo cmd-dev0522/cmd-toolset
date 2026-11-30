@@ -6,3 +6,5 @@
 **/.pytest_cache
 **/.venv
 **/*.pyc
+**/.skill-runtimes
+**/node_modules

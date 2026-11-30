@@ -36,3 +36,9 @@ docker run --rm --entrypoint cmd-toolset-cli cmd-toolset-athena:local release
 
 The image uses the same /opt/cmd-toolset/current layout as the host installer.
 Application releases are image-managed; rebuild the image for upgrades.
+
+
+To include the optional shared AI skill runtimes, build with
+`--build-arg CMD_WITH_SKILL_RUNTIMES=1`. The image verifies these commands
+under numeric UID 1002 during build. Agent skills and MCP configuration
+remain per-user rather than pre-installed in the image.
