@@ -47,6 +47,23 @@ class DockerAccessRecoveryTests(unittest.TestCase):
     def test_cli_missing(self):
         self.assertEqual(self.check_plan(installed=False)["reason"], "docker-cli-missing")
 
+    def test_numeric_uid_without_passwd_entry(self):
+        from cmd_toolchain.container_engines import kiri_access_plan, mode_status
+        with (patch("cmd_toolchain.container_engines.pwd.getpwuid", side_effect=KeyError("unknown UID")),
+              patch("cmd_toolchain.container_engines.os.getuid", return_value=1002),
+              patch("cmd_toolchain.container_engines.grp.getgrnam", return_value=SimpleNamespace(gr_gid=956)),
+              patch("cmd_toolchain.container_engines.os.getgrouplist") as group_list):
+            probe = lambda _: {"ready": False, "reason": "socket-permission-denied"}
+            which = lambda name: "/usr/bin/" + name if name != "systemctl" else None
+            for plan in (docker_access_plan(probe=probe, which=which),
+                         kiri_access_plan(probe=probe, which=which, service_active=False)):
+                self.assertEqual(plan["user"], "uid:1002")
+                self.assertFalse(plan["named_account"])
+                self.assertFalse(any("usermod" in x for x in plan["recovery_steps"]))
+                self.assertTrue(plan["read_only"])
+            mode_status("kiri+docker+podman", probe=probe, which=which)
+            group_list.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

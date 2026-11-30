@@ -158,6 +158,24 @@ def probe_socket(path: str) -> dict:
         return {"ready": False, "reason": "socket-permission-denied" if isinstance(exc, PermissionError) else "socket-not-accessible",
                 "detail": type(exc).__name__}
 
+def _account_identity():
+    """Numeric container UIDs may legitimately lack a passwd database entry."""
+    try:
+        return pwd.getpwuid(os.getuid()).pw_name, True
+    except KeyError:
+        return f"uid:{os.getuid()}", False
+
+
+def _group_access(group_name, user, named_account):
+    try:
+        gid = grp.getgrnam(group_name).gr_gid
+    except KeyError:
+        return False, False
+    account_member = named_account and gid in os.getgrouplist(user, os.getgid())
+    session_member = gid in set(os.getgroups()) | {os.getgid(), os.getegid()}
+    return account_member, session_member
+
+
 def docker_access_plan(*, probe=probe_socket, which=shutil.which):
     """Inspect Docker access and give explicit, narrowly scoped recovery steps.
 
@@ -165,13 +183,8 @@ def docker_access_plan(*, probe=probe_socket, which=shutil.which):
     Group membership in the account database can differ from this process.
     """
     path = "/var/run/docker.sock"
-    user = pwd.getpwuid(os.getuid()).pw_name
-    try:
-        group = grp.getgrnam("docker")
-        account_member = group.gr_gid in os.getgrouplist(user, os.getgid())
-        session_member = group.gr_gid in set(os.getgroups()) | {os.getgid(), os.getegid()}
-    except KeyError:
-        account_member = session_member = False
+    user, named_account = _account_identity()
+    account_member, session_member = _group_access("docker", user, named_account)
     state = probe(path)
     installed = bool(which("docker"))
     actions = []
@@ -182,9 +195,11 @@ def docker_access_plan(*, probe=probe_socket, which=shutil.which):
         if reason == "socket-not-present":
             actions.append("sudo systemctl enable --now docker.service")
         if reason in ("socket-permission-denied", "socket-not-present"):
-            if not account_member:
+            if not named_account:
+                actions.append("Numeric UID has no local account; configure the container user and socket group in its deployment.")
+            elif not account_member:
                 actions.append(f"sudo usermod -aG docker {user}")
-            if not session_member:
+            if named_account and not session_member:
                 actions.append("Log out of the desktop session and log back in; or run newgrp docker in a new shell.")
             if account_member and session_member and reason == "socket-permission-denied":
                 actions.append("Inspect socket ownership and Docker service configuration; do not chmod 666 the Docker socket.")
@@ -194,7 +209,7 @@ def docker_access_plan(*, probe=probe_socket, which=shutil.which):
     if actions:
         actions.append("docker --host unix:///var/run/docker.sock info")
     return {"installed": installed, "ready": installed and state["ready"], "reason": reason,
-            "user": user, "socket": path, "account_in_docker_group": account_member,
+            "user": user, "named_account": named_account, "socket": path, "account_in_docker_group": account_member,
             "session_in_docker_group": session_member, "recovery_steps": actions,
             "warning": "Docker group membership grants root-equivalent access. Run only the needed commands yourself.",
             "read_only": True}
@@ -202,13 +217,8 @@ def docker_access_plan(*, probe=probe_socket, which=shutil.which):
 def kiri_access_plan(*, probe=probe_socket, which=shutil.which, service_active=None):
     """Diagnose Kiri service and group access without changing the host."""
     path = socket_paths()["kiri"]
-    user = pwd.getpwuid(os.getuid()).pw_name
-    try:
-        group = grp.getgrnam("kiri")
-        account_member = group.gr_gid in os.getgrouplist(user, os.getgid())
-        session_member = group.gr_gid in set(os.getgroups()) | {os.getgid(), os.getegid()}
-    except KeyError:
-        account_member = session_member = False
+    user, named_account = _account_identity()
+    account_member, session_member = _group_access("kiri", user, named_account)
     state = probe(path)
     installed = bool(which("kiri"))
     if service_active is None and platform.system() == "Linux" and which("systemctl"):
@@ -221,9 +231,11 @@ def kiri_access_plan(*, probe=probe_socket, which=shutil.which, service_active=N
     if installed and not state["ready"]:
         if service_active is False:
             actions.append("sudo systemctl enable --now kiri.service")
-        if not account_member:
+        if not named_account:
+            actions.append("Numeric UID has no local account; configure the container user and socket group in its deployment.")
+        elif not account_member:
             actions.append(f"sudo usermod -aG kiri {user}")
-        if not session_member:
+        if named_account and not session_member:
             actions.append("Log out and back in to activate Kiri group membership.")
         if state["reason"] == "socket-permission-denied" and account_member and session_member:
             actions.append("Inspect Kiri socket ownership; do not chmod 666 the socket.")
@@ -232,7 +244,7 @@ def kiri_access_plan(*, probe=probe_socket, which=shutil.which, service_active=N
         actions.append("kiri ps")
     return {
         "installed": installed, "ready": installed and state["ready"],
-        "reason": reason, "user": user, "socket": path,
+        "reason": reason, "user": user, "named_account": named_account, "socket": path,
         "service_active": service_active,
         "account_in_kiri_group": account_member,
         "session_in_kiri_group": session_member,
