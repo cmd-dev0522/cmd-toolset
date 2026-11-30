@@ -62,3 +62,28 @@ class MainTUI(unittest.IsolatedAsyncioTestCase):
             await pilot.pause()
             self.assertIn("blue",app.settings.athena_roles)
             self.assertEqual(app._selection()["action"],"install_selection")
+
+class CommonClassicUI(unittest.IsolatedAsyncioTestCase):
+    async def test_classic_arch_core_no_garuda_or_rice(self):
+        import importlib.util
+        from pathlib import Path
+        from textual.widgets import Checkbox
+        path = Path(__file__).resolve().parents[1] / "classic/classic_ui.py"
+        spec = importlib.util.spec_from_file_location("common_classic_test", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        app = mod.run_original_classic(detect({"ID":"arch"}), None, Settings(),
+                                       _test_callback=lambda a:a)
+        async with app.run_test(size=(132,42)) as pilot:
+            await pilot.pause()
+            self.assertNotIn("tab-hyprland",app.TAB_IDS)
+            self.assertFalse(app.query_one("#feature-garuda",Checkbox).display)
+            self.assertTrue(app.query_one("#feature-garuda",Checkbox).disabled)
+            app.query_one("#stage-repositories",Checkbox).value=True
+            await pilot.pause()
+            app.query_one("#feature-chaotic_aur",Checkbox).value=True
+            app.query_one("#feature-athena",Checkbox).value=True
+            await pilot.pause()
+            self.assertIn("chaotic_aur",app.selected_repo_sources())
+            self.assertIn("athena_blackarch",app.selected_repo_sources())
+            self.assertNotIn("garuda",app.selected_repo_sources())

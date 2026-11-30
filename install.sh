@@ -93,8 +93,9 @@ exec 9>"$prefix/.install.lock"
 flock -x 9
 
 switch_link() {
-    local name="$1" target="$2" temp="$prefix/.$name.$$"
-    [[ "$target" =~ ^releases/[a-f0-9]{40}$ && -d "$prefix/$target" ]] || return 1
+    local name="$1" target="$2"
+    local temp="$prefix/.$name.$$"
+    [[ "$target" =~ ^releases/[a-f0-9]{40}$ && -f "$prefix/$target/.ready" ]] || return 1
     ln -s -- "$target" "$temp"
     mv -Tf -- "$temp" "$prefix/$name"
 }
