@@ -17,6 +17,12 @@ SOURCES = (
     ("nix", "Nix"),
 )
 SOURCE_IDS = tuple(name for name, _ in SOURCES)
+def sources_for(profile, extension=None):
+    return tuple((key, label) for key, label in SOURCES
+                 if key != "garuda" or (profile.variant == "cachyos"
+                    and getattr(extension, "EXTENSION_ID", None) == "cachyos"))
+
+
 NIX_SCOPES = ("single-user", "multi-user")
 DOCS = {
     "chaotic_aur": "https://aur.chaotic.cx/",
@@ -77,9 +83,9 @@ def plan(selected, *, enabled=False, configure_flatpak=False,
             "status": "available" if installed else "not installed/configured",
             "configured": installed,
             "setup": (
-                "Review Athena + BlackArch keys, repository signatures and CachyOS compatibility"
+                "Review Athena + BlackArch keys, repository signatures and Arch compatibility"
                 if source == "athena_blackarch"
-                else "Review official signing keys and avoid replacing CachyOS system packages"
+                else "Review official signing keys and avoid replacing native Arch system packages"
                 if source in {"chaotic_aur", "garuda"}
                 else "Select Nix " + nix_scope + " installation; explicit installer required"
                 if source == "nix"

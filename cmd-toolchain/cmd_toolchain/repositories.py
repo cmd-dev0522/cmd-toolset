@@ -17,19 +17,27 @@ ALL = {
     "chaotic-aur": Repo("chaotic-aur", ARCH, False, "opt-in", "Check Chaotic AUR keyring and mirror"),
     "garuda": Repo("garuda", ("cachyos",), False, "opt-in", "Cachy-only curated package allowlist; no system replacement"),
     "archstrike": Repo("archstrike", ("athena",), False, "retired", "Shutdown announced September 2026; never enable"),
-    "nixpkgs": Repo("nixpkgs", ARCH + ("debian", "ubuntu", "kali"), True, "available", "Use installed Nix; no automatic external install scripts"),
+    "nixpkgs": Repo("nixpkgs", ARCH, True, "available", "Use installed Nix; no automatic external install scripts"),
 }
+
+def _supported(profile, entry):
+    if profile.variant not in entry.supported_on:
+        return False
+    if entry.name == "garuda":
+        from .extensions import load
+        return load(profile) is not None
+    return True
 
 def inventory(profile):
     return [{"name": e.name, "enabled_by_default": e.default,
-             "status": e.status, "supported": profile.variant in e.supported_on, "note": e.note}
+             "status": e.status, "supported": _supported(profile, e), "note": e.note}
             for e in ALL.values()]
 
 def validate(profile, requested):
     if requested not in ALL:
         raise ValueError("Unknown repository: " + requested)
     entry = ALL[requested]
-    if profile.variant not in entry.supported_on:
+    if not _supported(profile, entry):
         raise ValueError(requested + " unsupported on " + profile.variant)
     if entry.status == "retired":
         raise ValueError("Retired repository blocked: " + requested)

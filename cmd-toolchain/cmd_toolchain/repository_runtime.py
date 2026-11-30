@@ -35,7 +35,7 @@ LABELS = {
 
 def action_plan(selected=(), *, enabled=False, configure_flatpak=False,
                 nix_scope="single-user", repo_sections=None, which=shutil.which,
-                runner=subprocess.run):
+                runner=subprocess.run, profile=None, extension=None):
     """Report supported actions before ANY root or network operations."""
     selected = list(selected)
     validate(selected, enabled, configure_flatpak, nix_scope)
@@ -46,7 +46,15 @@ def action_plan(selected=(), *, enabled=False, configure_flatpak=False,
                 "native_packages": [], "requires_full_upgrade": False}
     if "chaotic_aur" in selected and "chaotic-aur" not in active:
         actions.append({"id": "chaotic_aur", "label": LABELS["chaotic_aur"]})
-    if "garuda" in selected and "garuda" not in active:
+    if "garuda" in selected:
+        from .os_detect import current
+        from .extensions import load
+        from .repository_setup import sources_for
+        profile = profile or current()
+        extension = extension or load(profile)
+        if "garuda" not in dict(sources_for(profile, extension)):
+            deferred["repository:garuda"] = "Garuda requires the CachyOS extension."
+    if "garuda" in selected and "garuda" not in active and "repository:garuda" not in deferred:
         if "chaotic_aur" in selected or "chaotic-aur" in active:
             actions.append({"id": "garuda", "label": LABELS["garuda"]})
         else:
@@ -173,6 +181,12 @@ def apply_actions(plan, *, run=_run, conf=CONF):
         return {"executed": False, "actions": [], "backups": []}
     action_ids = [item["id"] for item in plan["actions"]]
     prepared = None
+    if "garuda" in action_ids:
+        from .os_detect import current
+        from .extensions import load
+        profile = current()
+        if profile.variant != "cachyos" or load(profile) is None:
+            raise ValueError("Garuda requires the CachyOS extension")
     if "athena_blackarch" in action_ids:
         needed = {"athena", "blackarch"} - sections(conf)
         prepared = prepare_bootstrap(needed)  # verify every upstream byte first

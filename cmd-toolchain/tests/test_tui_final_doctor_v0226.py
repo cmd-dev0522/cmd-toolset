@@ -35,6 +35,7 @@ class TuiFinalDoctorTests(unittest.TestCase):
               patch.object(tui.sys,"stderr",io.StringIO()),
               patch.object(tui,"read_settings",return_value=state),
               patch.object(tui,"load_catalog",return_value=[]),
+              patch("cmd_toolchain.tui_textual.CMDToolsetTextual") as generic,
               patch.object(tui.importlib.util,"spec_from_file_location",
                            return_value=spec),
               patch.object(tui.importlib.util,"module_from_spec",
@@ -44,6 +45,7 @@ class TuiFinalDoctorTests(unittest.TestCase):
               patch("cmd_toolchain.post_install_doctor.report",
                     return_value=report) as doctor,
               patch("cmd_toolchain.post_install_doctor.print_report") as display):
+            generic.return_value.run.return_value = action
             code=tui.main([])
         self.assertEqual(code,1)
         installer.assert_called_once()
