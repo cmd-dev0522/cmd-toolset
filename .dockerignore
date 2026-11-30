@@ -1,0 +1,8 @@
+.git
+**/.git
+**/.pixi
+**/.mise
+**/__pycache__
+**/.pytest_cache
+**/.venv
+**/*.pyc

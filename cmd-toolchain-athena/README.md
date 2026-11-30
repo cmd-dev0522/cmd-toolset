@@ -24,3 +24,15 @@ Do not install CMD-Athena Manager or any application manager inside a
 generic toolchain merely to support the TUI/CLI. The historical full AI
 harness and WSL image bootstrap remain separate integration work.
 Ricing remains excluded.
+
+## Shared image release
+
+Build from the repository root on the athena branch:
+
+```bash
+docker build -f cmd-toolchain-athena/Dockerfile --build-arg CMD_RELEASE="$(git rev-parse HEAD)" -t cmd-toolset-athena:local .
+docker run --rm --entrypoint cmd-toolset-cli cmd-toolset-athena:local release
+```
+
+The image uses the same /opt/cmd-toolset/current layout as the host installer.
+Application releases are image-managed; rebuild the image for upgrades.
