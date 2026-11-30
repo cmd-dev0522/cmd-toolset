@@ -117,6 +117,8 @@ def main(argv=None):
     remove.add_argument("tool")
     remove.add_argument("--apply", action="store_true")
     remove.add_argument("--confirm", choices=("APPLY",))
+    from .skill_manager import register as register_skills
+    register_skills(sub.add_parser("skills", help="Discover, stage and install pinned agent skills"))
     alias_parser = sub.add_parser("aliases", help="Manage per-user prefix and direct-alias commands")
     alias_sub = alias_parser.add_subparsers(dest="alias_action", required=True)
     alias_sub.add_parser("status", help="Show saved aliases and whether commands resolve")
@@ -138,7 +140,10 @@ def main(argv=None):
                           "path": str(release), "shared_installation": release.is_relative_to(Path("/opt/cmd-toolset/releases"))}, indent=2))
         return
     try:
-        if args.action == "engines":
+        if args.action == "skills":
+            from .skill_manager import run as run_skills
+            result = run_skills(args)
+        elif args.action == "engines":
             state = read_config()
             active = state["mode"]
             if args.engine_action == "modes":
