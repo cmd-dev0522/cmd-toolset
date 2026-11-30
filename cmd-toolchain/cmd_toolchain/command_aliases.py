@@ -27,6 +27,9 @@ class CommandAliasRegistrar:
     def canonical_path(self, name):
         if name not in (CANONICAL_TUI, CANONICAL_CLI):
             raise ValueError("Unrecognized canonical command")
+        shared = Path("/usr/local/bin") / name
+        if shared.is_symlink() and str(shared.readlink()).startswith("/opt/cmd-toolset/current/") and shared.is_file():
+            return shared
         return self.bin_dir / name
 
     def desired_aliases(self, settings):
@@ -118,7 +121,8 @@ class CommandAliasRegistrar:
             for alias, target in desired.items():
                 path = self.bin_dir / alias
                 if not path.is_symlink():
-                    path.symlink_to(target)
+                    canonical = self.canonical_path(target)
+                    path.symlink_to(target if canonical.parent == self.bin_dir else canonical)
                     made.append(path)
             descriptor, temp = tempfile.mkstemp(
                 prefix=".command-aliases-", dir=self.state_file.parent

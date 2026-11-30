@@ -1,4 +1,4 @@
-"""Explicitly confirmed Athena + BlackArch repository bootstrap for CachyOS.
+"""Explicitly confirmed Athena + BlackArch repository bootstrap for Arch Linux.
 
 Auto-provisioning is *part of* approved role installation, never part of
 selecting a checkbox or saving preferences.

@@ -1,9 +1,9 @@
-"""Detect Debian and Arch variants from /etc/os-release."""
+"""Detect supported Arch Linux variants from /etc/os-release."""
 from dataclasses import dataclass
 from pathlib import Path
 import re
 
-DEBIAN = {"debian", "ubuntu", "kali"}
+UNSUPPORTED = {"debian", "ubuntu", "kali", "fedora", "rhel", "centos"}
 ARCH = {"arch", "archlinux", "cachyos", "cachy", "endeavouros", "endeavour", "athena", "athenaos"}
 
 @dataclass(frozen=True)
@@ -35,17 +35,17 @@ def detect(values: dict[str, str]) -> OSProfile:
     identity = values.get("ID", "").lower()
     like = values.get("ID_LIKE", "").lower().split()
     candidates = [identity] + like
-    if not any(word in DEBIAN | ARCH for word in candidates):
+    if identity in UNSUPPORTED or not any(word in ARCH for word in candidates):
         raise ValueError("Unsupported OS: " + (identity or "unknown"))
-    family = "debian" if identity in DEBIAN else ("arch" if any(x in ARCH for x in candidates) else "debian")
+    family = "arch"
     variant = {
         "cachy": "cachyos", "cachyos": "cachyos",
         "endeavour": "endeavouros", "endeavouros": "endeavouros",
         "athenaos": "athena", "athena": "athena",
     }.get(identity, identity)
-    if variant not in DEBIAN | ARCH:
-        variant = "arch" if family == "arch" else "debian"
-    return OSProfile(identity, family, variant, "pacman" if family == "arch" else "nix")
+    if variant not in ARCH:
+        variant = "arch"
+    return OSProfile(identity, family, variant, "pacman")
 
 def current(path: Path = Path("/etc/os-release")) -> OSProfile:
     return detect(parse_os_release(path.read_text(encoding="utf-8")))

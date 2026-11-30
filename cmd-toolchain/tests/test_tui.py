@@ -42,13 +42,14 @@ class TestToolsetTUI(unittest.TestCase):
         self.assertEqual(rc, 2)
         self.assertIn("cmd-toolset-cli", err.getvalue())
 
-    def test_catalog_loader_uses_only_cachy_extension(self):
+    def test_catalog_loader_works_on_all_arch_variants(self):
         profile = detect({"ID": "cachyos"})
         packages = model.load_catalog(profile)
         self.assertTrue(packages)
         self.assertIn("Native packages", {p.category for p in packages})
         self.assertTrue(all(model.PACKAGE_NAME.fullmatch(p.package) for p in packages))
-        self.assertEqual(model.load_catalog(detect({"ID": "ubuntu"})), [])
+        self.assertTrue(model.load_catalog(detect({"ID": "arch"})))
+        self.assertTrue(model.load_catalog(detect({"ID": "athena"})))
 
     def test_settings_are_per_user_and_0600(self):
         with tempfile.TemporaryDirectory() as temp:

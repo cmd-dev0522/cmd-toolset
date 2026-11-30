@@ -13,11 +13,14 @@ from .container_engines import (
 )
 
 def main(argv=None):
-    profile = current()
+    try:
+        profile = current()
+    except (OSError, ValueError) as exc:
+        raise SystemExit(str(exc)) from None
     extension = load(profile)
     parser = argparse.ArgumentParser(prog="cmd-toolset-cli", description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
-    for action in ("doctor", "detect", "repos", "extensions", "version"):
+    for action in ("doctor", "detect", "repos", "extensions", "version", "release"):
         sub.add_parser(action)
     install = sub.add_parser("install")
     install.add_argument("packages", nargs="+")
@@ -52,6 +55,12 @@ def main(argv=None):
     setup_actions = setup_parser.add_subparsers(dest="setup_action", required=True)
     setup_actions.add_parser("status", help="Show saved selection and readiness")
     setup_actions.add_parser("plan", help="Print guarded configuration plan")
+    choose_repo = setup_actions.add_parser("select", help="Save repository choices (no system changes)")
+    from .repository_setup import sources_for
+    choose_repo.add_argument("sources", nargs="*", choices=None)
+    choose_repo.add_argument("--disable", action="store_true")
+    choose_repo.add_argument("--flatpak", action="store_true")
+    choose_repo.add_argument("--nix-scope", choices=("single-user", "multi-user"), default="single-user")
     setup_apply = setup_actions.add_parser("apply", help="Apply saved repository selections")
     setup_apply.add_argument("--apply", action="store_true")
     setup_apply.add_argument("--confirm", choices=("APPLY",))
@@ -121,6 +130,13 @@ def main(argv=None):
     if args.action == "version":
         print(__version__)
         return
+    if args.action == "release":
+        from pathlib import Path
+        release = Path(__file__).resolve().parents[2]
+        marker = release / ".ready"
+        print(json.dumps({"version": __version__, "commit": marker.read_text().strip() if marker.is_file() else None,
+                          "path": str(release), "shared_installation": release.is_relative_to(Path("/opt/cmd-toolset/releases"))}, indent=2))
+        return
     try:
         if args.action == "engines":
             state = read_config()
@@ -167,7 +183,19 @@ def main(argv=None):
             from .repository_runtime import action_plan
             from .tui_model import read_settings
             saved = read_settings()
-            if args.setup_action == "apply":
+            if args.setup_action == "select":
+                from .tui_model import save_settings
+                allowed = dict(sources_for(profile, extension))
+                if any(x not in allowed for x in args.sources):
+                    raise ValueError("Unsupported repository selection: " + ", ".join(x for x in args.sources if x not in allowed))
+                saved.repo_sources = list(dict.fromkeys(args.sources))
+                saved.repo_setup_enabled = not args.disable
+                saved.configure_flatpak = args.flatpak
+                saved.nix_scope = args.nix_scope
+                save_settings(saved)
+                result = plan(saved.repo_sources, enabled=saved.repo_setup_enabled,
+                              configure_flatpak=saved.configure_flatpak, nix_scope=saved.nix_scope)
+            elif args.setup_action == "apply":
                 if not (args.apply and args.confirm == "APPLY"):
                     raise ValueError("Repository changes require --apply --confirm APPLY")
                 from .installation_pipeline import install_selection

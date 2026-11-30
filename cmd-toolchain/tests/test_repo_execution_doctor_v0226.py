@@ -16,7 +16,9 @@ class RepoExecutionTests(unittest.TestCase):
     def test_previews_selected_repos_without_mutating_system(self):
         p=action_plan(["chaotic_aur","garuda","athena_blackarch","flatpak","nix"],
                       enabled=True,configure_flatpak=True,nix_scope="multi-user",
-                      repo_sections={"core","extra"},which=lambda x: None)
+                      repo_sections={"core","extra"},which=lambda x: None,
+                      profile=__import__("cmd_toolchain.os_detect", fromlist=["detect"]).detect({"ID":"cachyos"}),
+                      extension=__import__("types").SimpleNamespace(EXTENSION_ID="cachyos"))
         self.assertEqual([a["id"] for a in p["actions"]],
                          ["chaotic_aur","garuda","athena_blackarch",
                           "nix_daemon","flathub"])
@@ -42,7 +44,10 @@ class RepoExecutionTests(unittest.TestCase):
         self.assertFalse(p["requires_full_upgrade"])
 
     def test_preview_exposes_full_upgrade_and_never_executes(self):
-        with patch("cmd_toolchain.installation_pipeline.apply_repository_actions") as apply:
+        with (patch("cmd_toolchain.installation_pipeline.apply_repository_actions") as apply,
+              patch("cmd_toolchain.repository_runtime.pacman_sections", return_value=("core", "extra")),
+              patch("cmd_toolchain.repository_runtime.shutil.which", return_value=None),
+              patch("cmd_toolchain.installation_pipeline.plan_repository_actions", return_value=action_plan(["chaotic_aur","nix"], enabled=True, nix_scope="multi-user", repo_sections={"core"}, which=lambda x: None))):
             p=selection_plan([],[],[],inventory={},repository_packages={"nix"},
                              repo_setup_enabled=True,repo_sources=["chaotic_aur","nix"],
                              nix_scope="multi-user")

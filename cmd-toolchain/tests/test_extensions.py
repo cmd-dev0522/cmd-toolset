@@ -33,8 +33,8 @@ class TestUnifiedToolset(unittest.TestCase):
         self.assertEqual(extension.EXTENSION_ID, "athena")
         self.assertIn("wsl", extension.doctor(profile))
 
-    def test_generic_arch_and_debian_have_no_extension(self):
-        for identity in ("arch", "ubuntu", "kali", "debian", "endeavouros"):
+    def test_generic_arch_has_no_extension(self):
+        for identity in ("arch", "endeavouros"):
             with self.subTest(identity=identity):
                 profile = detect({"ID": identity})
                 self.assertIsNone(load(profile))
@@ -84,9 +84,9 @@ class TestUnifiedToolset(unittest.TestCase):
                     main(["wsl-info"])
 
     def test_generic_universal_command_without_extension(self):
-        profile = detect({"ID": "ubuntu"})
+        profile = detect({"ID": "arch"})
         output = self.run_cli(profile, ["install", "git"])
-        self.assertEqual(output["argv"][0:3], ["nix", "profile", "install"])
+        self.assertEqual(output["argv"][0:3], ["sudo", "pacman", "-S"])
         self.assertFalse(output["executed"])
 
 
