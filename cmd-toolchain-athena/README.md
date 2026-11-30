@@ -1,3 +1,9 @@
+# Athena configuration and control extension
+
+Inherits the Arch core installer, repository provisioning and Kali Purple catalog. Athena adds WSL/container-specific control and onboarding, not a second package-management implementation.
+
+Use `cmd-toolset-cli control-status` for read-only environment, engine and configuration diagnostics.
+
 # Athena extension for CMD Toolset
 
 Athena Core, Docker and WSL-specific extras load automatically from
