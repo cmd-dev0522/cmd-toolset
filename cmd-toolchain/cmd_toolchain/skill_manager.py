@@ -176,6 +176,17 @@ def install_stage(home, stage_id, agent, name):
 def register(parser):
     sub = parser.add_subparsers(dest="skill_action", required=True)
     sub.add_parser("list")
+    bundle = sub.add_parser("bundle", help="Prepare, inspect or activate the default skill bundle")
+    actions = bundle.add_subparsers(dest="bundle_action", required=True)
+    prepare = actions.add_parser("prepare", help="Stage pinned bundle and preserve upstream notices")
+    prepare.add_argument("--name", action="append")
+    status = actions.add_parser("status", help="Inspect staged and installed bundle entries")
+    status.add_argument("--agent", choices=AGENTS, default="agents")
+    activate = actions.add_parser("activate", help="Explicitly activate reviewed bundle entries")
+    activate.add_argument("--agent", choices=AGENTS, default="agents")
+    activate.add_argument("--name", action="append")
+    activate.add_argument("--documentation-only", action="store_true")
+    activate.add_argument("--reviewed", action="store_true", required=True)
     discover = sub.add_parser("discover", help="Inspect pinned source and skill directories")
     discover.add_argument("name")
     stage = sub.add_parser("stage", help="Stage a pinned skill for review")
@@ -193,6 +204,16 @@ def run(args):
         return list(catalog().values())
     if os.getuid() == 0:
         raise ValueError("Run skill management as the intended ordinary user, not root")
+    if action == "bundle":
+        from . import skill_bundle as b
+        if args.bundle_action == "status":
+            return b.status(Path.home(), args.agent)
+        names = set(args.name) if args.name else {r["name"] for r in b.bundle()}
+        if names - {r["name"] for r in b.bundle()}:
+            raise ValueError("Unknown bundle skill name")
+        if args.bundle_action == "prepare":
+            return b.prepare(Path.home(), names)
+        return b.activate(Path.home(), args.agent, names, args.documentation_only)
     if action == "install":
         if not args.reviewed:
             raise ValueError("Explicit skill review is required")
