@@ -1,0 +1,1330 @@
+{
+  "native": [
+    {
+      "name": "Base build tools",
+      "candidates": [
+        "base-devel"
+      ],
+      "verify": [],
+      "category": "base"
+    },
+    {
+      "name": "Textual TUI framework",
+      "candidates": [
+        "python-textual"
+      ],
+      "verify": []
+    },
+    {
+      "name": "Yazi",
+      "candidates": [
+        "yazi"
+      ],
+      "verify": [
+        "yazi"
+      ],
+      "category": "file_manager",
+      "server_category": "development"
+    },
+    {
+      "name": "Helix",
+      "candidates": [
+        "helix"
+      ],
+      "verify": [
+        "hx"
+      ],
+      "category": "editor",
+      "server_category": "development"
+    },
+    {
+      "name": "code-server",
+      "candidates": [
+        "code-server"
+      ],
+      "verify": [
+        "code-server"
+      ],
+      "category": "editor",
+      "profiles": [
+        "server"
+      ],
+      "server_category": "development"
+    },
+    {
+      "name": "just",
+      "candidates": [
+        "just"
+      ],
+      "verify": [
+        "just"
+      ],
+      "category": "tooling",
+      "server_category": "development"
+    },
+    {
+      "name": "mise",
+      "candidates": [
+        "mise"
+      ],
+      "verify": [
+        "mise"
+      ],
+      "category": "tooling",
+      "feature": "mise",
+      "server_category": "development"
+    },
+    {
+      "name": "direnv",
+      "candidates": [
+        "direnv"
+      ],
+      "verify": [
+        "direnv"
+      ],
+      "category": "tooling",
+      "server_category": "development"
+    },
+    {
+      "name": "thefuck",
+      "candidates": [
+        "thefuck"
+      ],
+      "verify": [
+        "thefuck"
+      ],
+      "category": "tooling",
+      "server_category": "development"
+    },
+    {
+      "name": "tealdeer / tldr",
+      "candidates": [
+        "tealdeer"
+      ],
+      "verify": [
+        "tldr"
+      ],
+      "category": "tooling",
+      "server_category": "development"
+    },
+    {
+      "name": "lazygit",
+      "candidates": [
+        "lazygit"
+      ],
+      "verify": [
+        "lazygit"
+      ],
+      "category": "tui",
+      "server_category": "development"
+    },
+    {
+      "name": "lazydocker",
+      "candidates": [
+        "lazydocker"
+      ],
+      "verify": [
+        "lazydocker"
+      ],
+      "category": "tui",
+      "server_category": "development"
+    },
+    {
+      "name": "btop",
+      "candidates": [
+        "btop"
+      ],
+      "verify": [
+        "btop"
+      ],
+      "category": "tui",
+      "server_category": "development"
+    },
+    {
+      "name": "impala",
+      "candidates": [
+        "impala"
+      ],
+      "verify": [
+        "impala"
+      ],
+      "category": "tui",
+      "server_category": "development"
+    },
+    {
+      "name": "jq",
+      "candidates": [
+        "jq"
+      ],
+      "verify": [
+        "jq"
+      ],
+      "category": "processing",
+      "server_category": "development"
+    },
+    {
+      "name": "yq",
+      "candidates": [
+        "yq"
+      ],
+      "verify": [
+        "yq"
+      ],
+      "category": "processing",
+      "server_category": "development"
+    },
+    {
+      "name": "sd",
+      "candidates": [
+        "sd"
+      ],
+      "verify": [
+        "sd"
+      ],
+      "category": "processing",
+      "server_category": "development"
+    },
+    {
+      "name": "xsv",
+      "candidates": [
+        "xsv"
+      ],
+      "verify": [
+        "xsv"
+      ],
+      "category": "processing",
+      "server_category": "development"
+    },
+    {
+      "name": "Miller",
+      "candidates": [
+        "miller"
+      ],
+      "verify": [
+        "mlr"
+      ],
+      "category": "processing",
+      "server_category": "development"
+    },
+    {
+      "name": "xh",
+      "candidates": [
+        "xh"
+      ],
+      "verify": [
+        "xh"
+      ],
+      "category": "request",
+      "server_category": "development"
+    },
+    {
+      "name": "HTTPie",
+      "candidates": [
+        "httpie"
+      ],
+      "verify": [
+        "http"
+      ],
+      "category": "request",
+      "server_category": "development"
+    },
+    {
+      "name": "curl",
+      "candidates": [
+        "curl"
+      ],
+      "verify": [
+        "curl"
+      ],
+      "category": "request"
+    },
+    {
+      "name": "wget",
+      "candidates": [
+        "wget"
+      ],
+      "verify": [
+        "wget"
+      ],
+      "category": "request"
+    },
+    {
+      "name": "Pixi",
+      "candidates": [
+        "pixi"
+      ],
+      "verify": [
+        "pixi"
+      ],
+      "category": "manager",
+      "feature": "pixi",
+      "server_category": "development"
+    },
+    {
+      "name": "Nix",
+      "candidates": [
+        "nix"
+      ],
+      "verify": [
+        "nix"
+      ],
+      "category": "manager",
+      "feature": "nix",
+      "server_category": "development"
+    },
+    {
+      "name": "paru",
+      "candidates": [
+        "paru"
+      ],
+      "verify": [
+        "paru"
+      ],
+      "category": "manager",
+      "feature": "paru"
+    },
+    {
+      "name": "yay",
+      "candidates": [
+        "yay"
+      ],
+      "verify": [
+        "yay"
+      ],
+      "category": "manager",
+      "feature": "yay"
+    },
+    {
+      "name": "dust",
+      "candidates": [
+        "dust"
+      ],
+      "verify": [
+        "dust"
+      ],
+      "category": "monitoring",
+      "server_category": "development"
+    },
+    {
+      "name": "duf",
+      "candidates": [
+        "duf"
+      ],
+      "verify": [
+        "duf"
+      ],
+      "category": "monitoring",
+      "server_category": "development"
+    },
+    {
+      "name": "procs",
+      "candidates": [
+        "procs"
+      ],
+      "verify": [
+        "procs"
+      ],
+      "category": "monitoring",
+      "server_category": "development"
+    },
+    {
+      "name": "bottom",
+      "candidates": [
+        "bottom"
+      ],
+      "verify": [
+        "btm"
+      ],
+      "category": "monitoring",
+      "server_category": "development"
+    },
+    {
+      "name": "zoxide",
+      "candidates": [
+        "zoxide"
+      ],
+      "verify": [
+        "zoxide"
+      ],
+      "category": "navigation",
+      "server_category": "development"
+    },
+    {
+      "name": "eza",
+      "candidates": [
+        "eza"
+      ],
+      "verify": [
+        "eza"
+      ],
+      "category": "navigation",
+      "server_category": "development"
+    },
+    {
+      "name": "fd",
+      "candidates": [
+        "fd"
+      ],
+      "verify": [
+        "fd"
+      ],
+      "category": "navigation",
+      "server_category": "development"
+    },
+    {
+      "name": "fzf",
+      "candidates": [
+        "fzf"
+      ],
+      "verify": [
+        "fzf"
+      ],
+      "category": "fuzzy",
+      "server_category": "development"
+    },
+    {
+      "name": "ripgrep",
+      "candidates": [
+        "ripgrep"
+      ],
+      "verify": [
+        "rg"
+      ],
+      "category": "search",
+      "server_category": "development"
+    },
+    {
+      "name": "bat",
+      "candidates": [
+        "bat"
+      ],
+      "verify": [
+        "bat"
+      ],
+      "category": "viewer",
+      "server_category": "development"
+    },
+    {
+      "name": "Atuin",
+      "candidates": [
+        "atuin"
+      ],
+      "verify": [
+        "atuin"
+      ],
+      "category": "history",
+      "server_category": "development"
+    },
+    {
+      "name": "Starship",
+      "candidates": [
+        "starship"
+      ],
+      "verify": [
+        "starship"
+      ],
+      "category": "prompt",
+      "server_category": "development"
+    },
+    {
+      "name": "git-delta",
+      "candidates": [
+        "git-delta"
+      ],
+      "verify": [
+        "delta"
+      ],
+      "category": "git",
+      "server_category": "development"
+    },
+    {
+      "name": "Ghostty",
+      "candidates": [
+        "ghostty"
+      ],
+      "verify": [
+        "ghostty"
+      ],
+      "category": "terminal",
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    },
+    {
+      "name": "tmux",
+      "candidates": [
+        "tmux"
+      ],
+      "verify": [
+        "tmux"
+      ],
+      "category": "terminal",
+      "server_category": "development"
+    },
+    {
+      "name": "Fastfetch",
+      "candidates": [
+        "fastfetch"
+      ],
+      "verify": [
+        "fastfetch"
+      ],
+      "category": "system",
+      "server_category": "development"
+    },
+    {
+      "name": "htop",
+      "candidates": [
+        "htop"
+      ],
+      "verify": [
+        "htop"
+      ],
+      "category": "system",
+      "server_category": "development"
+    },
+    {
+      "name": "rsync",
+      "candidates": [
+        "rsync"
+      ],
+      "verify": [
+        "rsync"
+      ],
+      "category": "system"
+    },
+    {
+      "name": "Git",
+      "candidates": [
+        "git"
+      ],
+      "verify": [
+        "git"
+      ],
+      "category": "system"
+    },
+    {
+      "name": "tar",
+      "candidates": [
+        "tar"
+      ],
+      "verify": [
+        "tar"
+      ],
+      "category": "system"
+    },
+    {
+      "name": "zip",
+      "candidates": [
+        "zip"
+      ],
+      "verify": [
+        "zip"
+      ],
+      "category": "system"
+    },
+    {
+      "name": "unzip",
+      "candidates": [
+        "unzip"
+      ],
+      "verify": [
+        "unzip"
+      ],
+      "category": "system"
+    },
+    {
+      "name": "SQLite",
+      "candidates": [
+        "sqlite"
+      ],
+      "verify": [
+        "sqlite3"
+      ],
+      "category": "system",
+      "server_category": "development"
+    },
+    {
+      "name": "xdg-utils",
+      "candidates": [
+        "xdg-utils"
+      ],
+      "verify": [
+        "xdg-open"
+      ],
+      "category": "system"
+    },
+    {
+      "name": "rate-mirrors",
+      "candidates": [
+        "rate-mirrors"
+      ],
+      "verify": [
+        "rate-mirrors"
+      ],
+      "category": "system"
+    },
+    {
+      "name": "CachyOS rate mirrors",
+      "candidates": [
+        "cachyos-rate-mirrors"
+      ],
+      "verify": [
+        "cachyos-rate-mirrors"
+      ],
+      "category": "mirror"
+    },
+    {
+      "name": "pacman-contrib",
+      "candidates": [
+        "pacman-contrib"
+      ],
+      "verify": [
+        "pactree"
+      ],
+      "category": "system"
+    },
+    {
+      "name": "Bash",
+      "candidates": [
+        "bash"
+      ],
+      "verify": [
+        "bash"
+      ],
+      "category": "shell"
+    },
+    {
+      "name": "Zsh",
+      "candidates": [
+        "zsh"
+      ],
+      "verify": [
+        "zsh"
+      ],
+      "category": "shell"
+    },
+    {
+      "name": "Fish",
+      "candidates": [
+        "fish"
+      ],
+      "verify": [
+        "fish"
+      ],
+      "category": "shell"
+    },
+    {
+      "name": "Flameshot",
+      "candidates": [
+        "flameshot"
+      ],
+      "verify": [
+        "flameshot"
+      ],
+      "category": "app",
+      "garuda_ok": true,
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    },
+    {
+      "name": "KeePassXC",
+      "candidates": [
+        "keepassxc"
+      ],
+      "verify": [
+        "keepassxc"
+      ],
+      "category": "app",
+      "garuda_ok": true,
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    },
+    {
+      "name": "CopyQ",
+      "candidates": [
+        "copyq"
+      ],
+      "verify": [
+        "copyq"
+      ],
+      "category": "app",
+      "garuda_ok": true,
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    },
+    {
+      "name": "LibreOffice Fresh",
+      "candidates": [
+        "libreoffice-fresh"
+      ],
+      "verify": [
+        "libreoffice"
+      ],
+      "category": "office",
+      "garuda_ok": true,
+      "profiles": [
+        "desktop",
+        "server"
+      ],
+      "server_category": "office_cli",
+      "headless": true
+    },
+    {
+      "name": "FFmpeg",
+      "candidates": [
+        "ffmpeg"
+      ],
+      "verify": [
+        "ffmpeg",
+        "ffprobe"
+      ],
+      "category": "media_cli",
+      "profiles": [
+        "desktop",
+        "server"
+      ],
+      "server_category": "media"
+    },
+    {
+      "name": "VLC",
+      "candidates": [
+        "vlc"
+      ],
+      "verify": [
+        "vlc"
+      ],
+      "category": "media",
+      "garuda_ok": true,
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    },
+    {
+      "name": "OBS Studio",
+      "candidates": [
+        "obs-studio"
+      ],
+      "verify": [
+        "obs"
+      ],
+      "category": "media",
+      "garuda_ok": true,
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    },
+    {
+      "name": "Shotcut",
+      "candidates": [
+        "shotcut"
+      ],
+      "verify": [
+        "shotcut"
+      ],
+      "category": "media",
+      "garuda_ok": true,
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    },
+    {
+      "name": "Audacity",
+      "candidates": [
+        "audacity"
+      ],
+      "verify": [
+        "audacity"
+      ],
+      "category": "media",
+      "garuda_ok": true,
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    },
+    {
+      "name": "Kdenlive",
+      "candidates": [
+        "kdenlive"
+      ],
+      "verify": [
+        "kdenlive"
+      ],
+      "category": "media",
+      "garuda_ok": true,
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    },
+    {
+      "name": "GIMP",
+      "candidates": [
+        "gimp"
+      ],
+      "verify": [
+        "gimp"
+      ],
+      "category": "graphics",
+      "garuda_ok": true,
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    },
+    {
+      "name": "Krita",
+      "candidates": [
+        "krita"
+      ],
+      "verify": [
+        "krita"
+      ],
+      "category": "graphics",
+      "garuda_ok": true,
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    },
+    {
+      "name": "Flatpak",
+      "candidates": [
+        "flatpak"
+      ],
+      "verify": [
+        "flatpak"
+      ],
+      "category": "universal",
+      "feature": "flatpak"
+    },
+    {
+      "name": "Flatseal",
+      "candidates": [
+        "flatseal"
+      ],
+      "verify": [],
+      "category": "universal",
+      "garuda_ok": true,
+      "feature": "flatpak",
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    }
+  ],
+  "extended": [
+    {
+      "name": "AppImageLauncher",
+      "candidates": [
+        "appimagelauncher",
+        "appimagelauncher-bin"
+      ],
+      "verify": [
+        "appimagelauncherd"
+      ],
+      "category": "appimage",
+      "garuda_ok": true,
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    },
+    {
+      "name": "Ghost Downloader 3",
+      "candidates": [
+        "ghost-downloader-bin",
+        "ghost-downloader-git"
+      ],
+      "verify": [],
+      "category": "app",
+      "garuda_ok": true,
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    },
+    {
+      "name": "NAPS2",
+      "candidates": [
+        "naps2",
+        "naps2-bin"
+      ],
+      "verify": [
+        "naps2"
+      ],
+      "category": "office",
+      "garuda_ok": true,
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    },
+    {
+      "name": "ONLYOFFICE",
+      "candidates": [
+        "onlyoffice-bin",
+        "onlyoffice"
+      ],
+      "verify": [
+        "onlyoffice-desktopeditors"
+      ],
+      "category": "office",
+      "garuda_ok": true,
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    },
+    {
+      "name": "Jamovi",
+      "candidates": [
+        "jamovi",
+        "jamovi-bin"
+      ],
+      "verify": [
+        "jamovi"
+      ],
+      "category": "office",
+      "garuda_ok": true,
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    },
+    {
+      "name": "Gittyup",
+      "candidates": [
+        "gittyup",
+        "gittyup-bin"
+      ],
+      "verify": [
+        "gittyup"
+      ],
+      "category": "devapp",
+      "garuda_ok": true,
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    },
+    {
+      "name": "WinBoat",
+      "candidates": [
+        "winboat-bin",
+        "winboat",
+        "winboat-electron"
+      ],
+      "verify": [
+        "winboat"
+      ],
+      "category": "virtualization",
+      "garuda_ok": true,
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    },
+    {
+      "name": "ReDroid Android 16",
+      "kind": "docker_image",
+      "image": "redroid/redroid:16.0.0-latest",
+      "verify": [],
+      "category": "virtualization",
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    },
+    {
+      "name": "VS Code official",
+      "candidates": [
+        "visual-studio-code-bin"
+      ],
+      "verify": [
+        "code"
+      ],
+      "category": "editor",
+      "garuda_ok": true,
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    },
+    {
+      "name": "Devin Desktop / Windsurf successor",
+      "candidates": [
+        "devin-desktop-bin",
+        "devin-desktop",
+        "devin-desktop-next",
+        "windsurf",
+        "windsurf-next"
+      ],
+      "verify": [],
+      "category": "editor",
+      "garuda_ok": true,
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    },
+    {
+      "name": "Brave",
+      "candidates": [
+        "brave-bin",
+        "brave"
+      ],
+      "verify": [
+        "brave",
+        "brave-browser"
+      ],
+      "category": "browser",
+      "garuda_ok": true,
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    },
+    {
+      "name": "Zen Browser",
+      "candidates": [
+        "zen-browser-bin",
+        "zen-browser"
+      ],
+      "verify": [
+        "zen-browser",
+        "zen"
+      ],
+      "category": "browser",
+      "garuda_ok": true,
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    },
+    {
+      "name": "Floorp",
+      "candidates": [
+        "floorp-bin",
+        "floorp"
+      ],
+      "verify": [
+        "floorp"
+      ],
+      "category": "browser",
+      "garuda_ok": true,
+      "profiles": [
+        "desktop"
+      ],
+      "capabilities": [
+        "graphical"
+      ]
+    }
+  ],
+  "security": [
+    {
+      "name": "Athena cyber-toolkit",
+      "candidates": [
+        "cyber-toolkit"
+      ],
+      "verify": [
+        "cyber-toolkit"
+      ],
+      "category": "security",
+      "security_source": true,
+      "server_category": "security"
+    },
+    {
+      "name": "Hack The Box Toolkit",
+      "candidates": [
+        "htb-toolkit"
+      ],
+      "verify": [
+        "htb-toolkit"
+      ],
+      "category": "security",
+      "security_source": true,
+      "server_category": "security"
+    },
+    {
+      "name": "OpenVPN",
+      "candidates": [
+        "openvpn"
+      ],
+      "verify": [
+        "openvpn"
+      ],
+      "category": "security",
+      "security_source": true,
+      "server_category": "security"
+    }
+  ],
+  "special": [
+    "all-nerd-fonts",
+    "flathub",
+    "surrealdb",
+    "herdr",
+    "omniget",
+    "tui-frameworks"
+  ],
+  "virtualization": {
+    "docker": [
+      {
+        "name": "Docker Engine",
+        "candidates": [
+          "docker"
+        ],
+        "verify": [
+          "docker"
+        ],
+        "category": "virtualization"
+      },
+      {
+        "name": "Docker Compose",
+        "candidates": [
+          "docker-compose"
+        ],
+        "verify": [
+          "docker-compose"
+        ],
+        "category": "virtualization"
+      },
+      {
+        "name": "Docker Buildx",
+        "candidates": [
+          "docker-buildx"
+        ],
+        "verify": [],
+        "category": "virtualization"
+      }
+    ],
+    "podman": [
+      {
+        "name": "Podman",
+        "candidates": [
+          "podman"
+        ],
+        "verify": [
+          "podman"
+        ],
+        "category": "virtualization"
+      },
+      {
+        "name": "Podman Compose",
+        "candidates": [
+          "podman-compose"
+        ],
+        "verify": [
+          "podman-compose"
+        ],
+        "category": "virtualization"
+      },
+      {
+        "name": "slirp4netns",
+        "candidates": [
+          "slirp4netns"
+        ],
+        "verify": [
+          "slirp4netns"
+        ],
+        "category": "virtualization"
+      },
+      {
+        "name": "fuse-overlayfs",
+        "candidates": [
+          "fuse-overlayfs"
+        ],
+        "verify": [
+          "fuse-overlayfs"
+        ],
+        "category": "virtualization"
+      }
+    ],
+    "podman_docker": [
+      {
+        "name": "Podman Docker compatibility",
+        "candidates": [
+          "podman-docker"
+        ],
+        "verify": [
+          "docker"
+        ],
+        "category": "virtualization"
+      }
+    ],
+    "incus": [
+      {
+        "name": "Incus",
+        "candidates": [
+          "incus"
+        ],
+        "verify": [
+          "incus"
+        ],
+        "category": "virtualization"
+      },
+      {
+        "name": "Incus tools",
+        "candidates": [
+          "incus-tools"
+        ],
+        "verify": [],
+        "category": "virtualization"
+      },
+      {
+        "name": "Incus VM optical media support",
+        "candidates": [
+          "cdrtools"
+        ],
+        "verify": [
+          "mkisofs"
+        ],
+        "category": "virtualization"
+      },
+      {
+        "name": "Incus VM UEFI firmware",
+        "candidates": [
+          "edk2-ovmf"
+        ],
+        "verify": [],
+        "category": "virtualization"
+      }
+    ],
+    "distrobox": [
+      {
+        "name": "Distrobox",
+        "candidates": [
+          "distrobox"
+        ],
+        "verify": [
+          "distrobox"
+        ],
+        "category": "virtualization"
+      },
+      {
+        "name": "Podman",
+        "candidates": [
+          "podman"
+        ],
+        "verify": [
+          "podman"
+        ],
+        "category": "virtualization"
+      },
+      {
+        "name": "slirp4netns",
+        "candidates": [
+          "slirp4netns"
+        ],
+        "verify": [
+          "slirp4netns"
+        ],
+        "category": "virtualization"
+      },
+      {
+        "name": "fuse-overlayfs",
+        "candidates": [
+          "fuse-overlayfs"
+        ],
+        "verify": [
+          "fuse-overlayfs"
+        ],
+        "category": "virtualization"
+      }
+    ],
+    "vmware": [
+      {
+        "name": "VMware Workstation",
+        "candidates": [
+          "vmware-workstation"
+        ],
+        "verify": [
+          "vmware"
+        ],
+        "category": "virtualization",
+        "garuda_ok": true
+      },
+      {
+        "name": "VMware keymaps",
+        "candidates": [
+          "vmware-keymaps"
+        ],
+        "verify": [],
+        "category": "virtualization",
+        "garuda_ok": true
+      },
+      {
+        "name": "UEFITool",
+        "candidates": [
+          "uefitool",
+          "uefitool-bin"
+        ],
+        "verify": [
+          "UEFITool",
+          "uefitool"
+        ],
+        "category": "virtualization",
+        "garuda_ok": true
+      }
+    ]
+  }
+}

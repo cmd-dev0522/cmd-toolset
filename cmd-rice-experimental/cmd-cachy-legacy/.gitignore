@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build/release output
+build/
+dist/
+*.egg-info/
+*.zip
+*.tar.gz
+*.bundle
+
+# Local runtime/debug output
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# IDE/editor state
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local stage overrides (keep the shipped default config tracked)
+config/stages.local.yaml
+config/stages.local.yml

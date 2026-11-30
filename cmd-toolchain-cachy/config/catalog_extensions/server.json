@@ -1,0 +1,84 @@
+{
+  "packages": [
+    {
+      "name": "PostgreSQL — Odoo database",
+      "candidates": [
+        "postgresql"
+      ],
+      "category": "server_services",
+      "tui_section": "server",
+      "stage": "services",
+      "server_category": "server"
+    },
+    {
+      "name": "Nginx — reverse proxy",
+      "candidates": [
+        "nginx"
+      ],
+      "category": "server_services",
+      "tui_section": "server",
+      "stage": "services",
+      "server_category": "server"
+    },
+    {
+      "name": "Caddy — TLS reverse proxy",
+      "candidates": [
+        "caddy"
+      ],
+      "category": "server_services",
+      "tui_section": "server",
+      "stage": "services",
+      "server_category": "server"
+    },
+    {
+      "name": "Traefik — container reverse proxy",
+      "candidates": [
+        "traefik"
+      ],
+      "category": "server_services",
+      "tui_section": "server",
+      "stage": "services",
+      "server_category": "server"
+    },
+    {
+      "name": "OpenSSH — remote administration",
+      "candidates": [
+        "openssh"
+      ],
+      "category": "server_services",
+      "tui_section": "server",
+      "stage": "services",
+      "server_category": "server"
+    },
+    {
+      "name": "Certbot — TLS certificates",
+      "candidates": [
+        "certbot"
+      ],
+      "category": "server_services",
+      "tui_section": "server",
+      "stage": "services",
+      "server_category": "server"
+    },
+    {
+      "name": "rsync — transfers / backups",
+      "candidates": [
+        "rsync"
+      ],
+      "category": "server_services",
+      "tui_section": "server",
+      "stage": "services",
+      "server_category": "server"
+    },
+    {
+      "name": "logrotate — logs",
+      "candidates": [
+        "logrotate"
+      ],
+      "category": "server_services",
+      "tui_section": "server",
+      "stage": "services",
+      "server_category": "server"
+    }
+  ]
+}
