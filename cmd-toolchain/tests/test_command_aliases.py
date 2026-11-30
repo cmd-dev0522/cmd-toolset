@@ -25,6 +25,9 @@ class TestCommandAliases(unittest.TestCase):
             executable.write_text("#!/bin/sh\nexit 0\n")
             executable.chmod(0o755)
         self.registrar = CommandAliasRegistrar(self.home)
+        local = patch.object(self.registrar, "canonical_path", side_effect=lambda name: self.bin / name)
+        local.start()
+        self.addCleanup(local.stop)
         self.clean_path = patch(
             "cmd_toolchain.command_aliases.shutil.which", return_value=None
         )
@@ -53,6 +56,17 @@ class TestCommandAliases(unittest.TestCase):
             self.registrar.state_file.stat().st_mode & 0o777, 0o600
         )
         self.assertEqual(self.registrar.sync(settings), names)
+
+    def test_shared_alias_points_to_global_launcher(self):
+        shared = self.home / "shared"
+        shared.mkdir()
+        for name in ("cmd-toolset", "cmd-toolset-cli"):
+            p = shared / name
+            p.write_text("#!/bin/sh\nexit 0\n")
+            p.chmod(0o755)
+        with patch.object(self.registrar, "canonical_path", side_effect=lambda name: shared / name):
+            self.registrar.sync(Settings(prefix="shared"))
+            self.assertEqual((self.bin / "shared-toolset").readlink(), shared / "cmd-toolset")
 
     def test_rename_removes_only_previously_managed_aliases(self):
         self.registrar.sync(Settings(prefix="yaya", display_alias="denia"))
