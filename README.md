@@ -8,6 +8,8 @@ CMD Toolset is a bulk installer, bulk configurator and dynamic system control CL
 - cachy: core plus CachyOS desktop integrations and restricted Garuda gaming repository.
 - athena: core plus Athena/WSL/container configuration and control.
 
+Both branches and standalone main use the shared classic Textual console; use `cmd-toolset --modern` for the lightweight fallback. The archived vendor UI is read-only and its original installer and rice execution are fenced by the current adapter.
+
 ## System-wide install
 
 From a clean committed checkout of the appropriate branch, run as the designated ordinary maintainer:

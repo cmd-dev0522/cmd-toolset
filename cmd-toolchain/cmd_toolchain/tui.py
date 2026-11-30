@@ -11,12 +11,13 @@ from .tui_model import load_catalog, read_settings, ui_summary
 HELP = """CMD Toolset Textual TUI
 Usage: cmd-toolset            interactive Textual terminal UI
        cmd-toolset --check    read-only TUI diagnostic
+       cmd-toolset --modern   alternate lightweight Textual interface
        cmd-toolset --help     this help
 
 Headless commands: cmd-toolset-cli doctor | install | repos | engines ...
-Original CMD-CachyOS layout on CachyOS: j/k, 1–9/0, Tab, Space, / search,
+Shared classic layout on Arch-based systems: j/k, 1–9/0, Tab, Space, / search,
 :plan preview, F5 installation confirmation, Ctrl+S save, :theme, Ctrl+Q exit.
-On Athena, the alternate Textual interface uses Ctrl+P and Ctrl+I.
+With --modern, the alternate Textual interface uses Ctrl+P and Ctrl+I.
 """
 
 def main(argv=None):
@@ -24,7 +25,7 @@ def main(argv=None):
     if args in (["--help"], ["-h"]):
         print(HELP)
         return 0
-    if args not in ([], ["--check"]):
+    if args not in ([], ["--check"], ["--modern"]):
         print("cmd-toolset is a Textual TUI. Use cmd-toolset-cli for commands.", file=sys.stderr)
         return 2
     try:
@@ -38,36 +39,30 @@ def main(argv=None):
     if args == ["--check"]:
         report=ui_summary(profile,settings,extension,catalog)
         report["framework"]="Textual"
-        if profile.variant == "cachyos":
-            classic_source = Path(__file__).resolve().parents[2] / "cmd-rice-experimental" / "cmd-cachy-legacy" / "cmdtoolkit" / "tui" / "app.py"
-            report["active_layout"] = "original-cmd-cachy-textual" if classic_source.is_file() else "modern-textual-fallback"
-            report["original_ui_source_available"] = classic_source.is_file()
+        classic_source = Path(__file__).resolve().parents[1] / "vendor/cmd-cachy-legacy/cmdtoolkit/tui/app.py"
+        report["active_layout"] = "shared-classic-textual" if classic_source.is_file() else "modern-textual-fallback"
+        report["original_ui_source_available"] = classic_source.is_file()
         print(json.dumps(report,indent=2))
         return 0
     if not (sys.stdin.isatty() and sys.stdout.isatty()):
         print("Interactive terminal required. Use cmd-toolset-cli or cmd-toolset --check.",file=sys.stderr)
         return 2
     try:
-        if profile.variant == "cachyos":
-            adapter = Path(__file__).resolve().parents[2] / "cmd-toolchain-cachy" / "classic_ui.py"
-            if adapter.is_file():
-                spec = importlib.util.spec_from_file_location("cmd_toolset_classic_cachy", adapter)
-                if spec is None or spec.loader is None:
-                    raise RuntimeError("Cannot load classic CachyOS TUI adapter")
-                module = importlib.util.module_from_spec(spec)
-                spec.loader.exec_module(module)
-                if module.classic_available():
-                    result = module.run_original_classic(profile, extension, settings)
-                else:
-                    print("Original CMD-CachyOS UI archive is missing. Using the modern Textual fallback.", file=sys.stderr)
-                    from .tui_textual import CMDToolsetTextual
-                    result = CMDToolsetTextual(profile,extension,settings,catalog).run()
+        adapter = Path(__file__).resolve().parents[1] / "classic/classic_ui.py"
+        if args != ["--modern"] and adapter.is_file():
+            spec = importlib.util.spec_from_file_location("cmd_toolset_classic", adapter)
+            if spec is None or spec.loader is None:
+                raise RuntimeError("Cannot load shared classic TUI adapter")
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            if module.classic_available():
+                result = module.run_original_classic(profile, extension, settings)
             else:
                 from .tui_textual import CMDToolsetTextual
-                result = CMDToolsetTextual(profile,extension,settings,catalog).run()
+                result = CMDToolsetTextual(profile, extension, settings, catalog).run()
         else:
             from .tui_textual import CMDToolsetTextual
-            result = CMDToolsetTextual(profile,extension,settings,catalog).run()
+            result = CMDToolsetTextual(profile, extension, settings, catalog).run()
     except ModuleNotFoundError as exc:
         if exc.name in ("textual","rich"):
             print("Python Textual is required. On CachyOS install python-textual with pacman, or install the optional 'tui' extra into a user venv.",file=sys.stderr)
