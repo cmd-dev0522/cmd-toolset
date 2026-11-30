@@ -1,0 +1,76 @@
+[
+  {
+    "name": "karpathy-skills",
+    "repository": "multica-ai/andrej-karpathy-skills",
+    "status": "review-required"
+  },
+  {
+    "name": "matt-pocock-skills",
+    "repository": "mattpocock/skills",
+    "status": "review-required"
+  },
+  {
+    "name": "rea",
+    "repository": "morluto/rea",
+    "status": "review-required"
+  },
+  {
+    "name": "ponytail",
+    "repository": "DietrichGebert/ponytail",
+    "status": "review-required"
+  },
+  {
+    "name": "caveman",
+    "repository": "JuliusBrussee/caveman",
+    "status": "review-required"
+  },
+  {
+    "name": "unslop",
+    "repository": "cursor/plugins",
+    "status": "review-required",
+    "skill": "unslop"
+  },
+  {
+    "name": "safe-anything",
+    "repository": "erkamyaman/safe-anything",
+    "status": "review-required"
+  },
+  {
+    "name": "fast-anything",
+    "repository": "EL4CTEO/fast-anything",
+    "status": "review-required"
+  },
+  {
+    "name": "handoff-tracking",
+    "repository": null,
+    "status": "source-unresolved",
+    "candidate": "divijshrivastava/handoff-skill"
+  },
+  {
+    "name": "cli-anything",
+    "repository": "HKUDS/CLI-Anything",
+    "status": "review-required"
+  },
+  {
+    "name": "find-skills",
+    "repository": "vercel-labs/skills",
+    "status": "review-required",
+    "skill": "find-skills"
+  },
+  {
+    "name": "skill-creator",
+    "repository": "anthropics/skills",
+    "status": "review-required",
+    "skill": "skill-creator"
+  },
+  {
+    "name": "understand-anything",
+    "repository": "Egonex-AI/Understand-Anything",
+    "status": "review-required"
+  },
+  {
+    "name": "humanizer",
+    "repository": "blader/humanizer",
+    "status": "review-required"
+  }
+]

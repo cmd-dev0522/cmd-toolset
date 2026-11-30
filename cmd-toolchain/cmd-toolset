@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Launch CMD Toolset Textual via its own per-user Python environment."""
+import os
+from pathlib import Path
+import sys
+
+pixi_python = Path(__file__).resolve().parent / ".pixi/envs/default/bin/python"
+if pixi_python.is_file() and Path(sys.executable) != pixi_python:
+    os.execv(str(pixi_python), [str(pixi_python), __file__, *sys.argv[1:]])
+user_python = Path.home()/".local/share/cmd-toolset/venv/bin/python"
+if not pixi_python.is_file() and user_python.is_file() and Path(sys.executable) != user_python:
+    os.execv(str(user_python),[str(user_python), __file__, *sys.argv[1:]])
+from cmd_toolchain.tui import main
+if __name__ == "__main__":
+    raise SystemExit(main())

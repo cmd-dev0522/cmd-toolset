@@ -1,0 +1,2711 @@
+{
+  "checked_at_utc": "2026-11-21T19:52:42.177897+00:00",
+  "source_urls": {
+    "kali": "https://www.kali.org/tools/kali-meta/",
+    "blackarch": "https://www.blackarch.org/tools.html",
+    "chaotic": "https://builds.garudalinux.org/repos/chaotic-aur/x86_64/chaotic-aur.db",
+    "nix": "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1125786.680275f0bb6a/packages.json.br"
+  },
+  "source_counts": {
+    "blackarch": 2868,
+    "chaotic": 3273,
+    "nix": 152230
+  },
+  "first_choice_counts": {
+    "unverified": 43,
+    "blackarch": 55,
+    "nix": 42,
+    "chaotic": 1
+  },
+  "rows": [
+    {
+      "name": "7zip",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {
+        "nix": [
+          [
+            "p7zip",
+            [
+              "p7zip",
+              "p7zip",
+              "p7zip"
+            ]
+          ],
+          [
+            "_7zz",
+            [
+              "_7zz"
+            ]
+          ]
+        ]
+      },
+      "alternative": "Nix p7zip (alternative packaging)",
+      "caution": ""
+    },
+    {
+      "name": "afflib-tools",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "BlackArch afflib; verify included tools",
+      "caution": ""
+    },
+    {
+      "name": "amass",
+      "groups": [
+        "identify"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "v5.1.3.r0.ga284d25",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "amass",
+        "amass",
+        "amass"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "apktool",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "apktool",
+        "apktool",
+        "apktool"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "arkime",
+      "groups": [
+        "featured"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "Upstream source/container deployment to investigate",
+      "caution": ""
+    },
+    {
+      "name": "assetfinder",
+      "groups": [
+        "identify"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "v0.1.1.r0.g4e95d87",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "assetfinder",
+        "assetfinder",
+        "assetfinder"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "autopsy",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "4.23.1",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "autopsy",
+        "autopsy",
+        "autopsy"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "binwalk",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "binwalk",
+        "binwalk",
+        "binwalk"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "binwalk3",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "python313Packages.binwalk3",
+        "python313Packages.binwalk3",
+        "python314Packages.binwalk3",
+        "python314Packages.binwalk3"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "bulk-extractor",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "1562.1c67a75",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "bytecode-viewer",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": true,
+      "nix": true,
+      "blackarch_version": "2.12",
+      "chaotic_version": "2.13.2-1",
+      "nix_attributes": [
+        "bytecode-viewer",
+        "bytecode-viewer",
+        "bytecode-viewer"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "cabextract",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "cabextract",
+        "cabextract",
+        "cabextract"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "chkrootkit",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": true,
+      "nix": false,
+      "blackarch_version": "0.59",
+      "chaotic_version": "0.59-1",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "cisco-auditing-tool",
+      "groups": [
+        "identify"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "1",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "clamav",
+      "groups": [
+        "protect"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "clamav",
+        "clamav",
+        "clamav"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "creddump7",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "cryptsetup",
+      "groups": [
+        "protect"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "cryptsetup",
+        "cryptsetup",
+        "cryptsetup"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "cryptsetup-initramfs",
+      "groups": [
+        "protect"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {
+        "nix": [
+          [
+            "cryptsetup",
+            [
+              "cryptsetup",
+              "cryptsetup",
+              "cryptsetup"
+            ]
+          ]
+        ]
+      },
+      "alternative": "Kali/Debian initramfs integration, not a standalone Arch package",
+      "caution": ""
+    },
+    {
+      "name": "cryptsetup-nuke-password",
+      "groups": [
+        "protect"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "Kali-specific cryptsetup extension, no verified equivalent",
+      "caution": ""
+    },
+    {
+      "name": "cyberchef",
+      "groups": [
+        "featured"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "cyberchef",
+        "cyberchef",
+        "cyberchef"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "dc3dd",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "7.2.646",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "dc3dd",
+        "dc3dd",
+        "dc3dd"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "dcfldd",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "1.9.3",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "dcfldd",
+        "dcfldd",
+        "dcfldd"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "ddrescue",
+      "groups": [
+        "recover",
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "ddrescue",
+        "ddrescue",
+        "ddrescue"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "defectdojo",
+      "groups": [
+        "identify"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "Upstream container/source deployment recommended",
+      "caution": ""
+    },
+    {
+      "name": "dumpzilla",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "03152013",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "edb-debugger",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "BlackArch edb; Nix edb",
+      "caution": ""
+    },
+    {
+      "name": "elastic",
+      "groups": [
+        "featured"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "Chaotic elasticsearch is a component; not the full Elastic Security stack",
+      "caution": "Nix elastic is an animation library, not Elastic Security. Chaotic elasticsearch is only one component."
+    },
+    {
+      "name": "elastic-agent",
+      "groups": [
+        "featured"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "ewf-tools",
+      "groups": [
+        "respond",
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {
+        "nix": [
+          [
+            "libewf",
+            [
+              "libewf",
+              "libewf",
+              "libewf"
+            ]
+          ]
+        ]
+      },
+      "alternative": "Nix libewf; verify ewf command tools",
+      "caution": ""
+    },
+    {
+      "name": "exifprobe",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "exifprobe",
+        "exifprobe",
+        "exifprobe"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "exiv2",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "exiv2",
+        "exiv2",
+        "exiv2",
+        "python313Packages.exiv2",
+        "python313Packages.exiv2",
+        "python314Packages.exiv2"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "exploitdb",
+      "groups": [
+        "identify"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "exploitdb",
+        "exploitdb",
+        "exploitdb"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "ext3grep",
+      "groups": [
+        "recover",
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "ext3grep",
+        "ext3grep",
+        "ext3grep"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "ext4magic",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "0.3.2",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "ext4magic",
+        "ext4magic",
+        "ext4magic"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "extundelete",
+      "groups": [
+        "recover",
+        "forensics"
+      ],
+      "preferred": "chaotic",
+      "blackarch": false,
+      "chaotic": true,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "0.2.4-5",
+      "nix_attributes": [
+        "extundelete",
+        "extundelete",
+        "extundelete"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "fcrackzip",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "fcrackzip",
+        "fcrackzip",
+        "fcrackzip"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "firmware-mod-kit",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "0.99.r119.gc72f45d",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "foremost",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "foremost",
+        "foremost",
+        "foremost"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "forensic-artifacts",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "forensics-colorize",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "fwbuilder",
+      "groups": [
+        "protect"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "fwbuilder",
+        "fwbuilder",
+        "fwbuilder"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "galleta",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "20040505_1",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "galleta",
+        "galleta",
+        "galleta"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "gdb",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "gdb",
+        "gdb",
+        "gdb"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "ghidra",
+      "groups": [
+        "respond"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "ghidra",
+        "ghidra",
+        "ghidra",
+        "ghidra-bin",
+        "ghidra-bin"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "gpart",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "gpart",
+        "gpart",
+        "gpart",
+        "rPackages.gpart",
+        "rPackages.gpart"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "gparted",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "gparted",
+        "gparted",
+        "gparted",
+        "gparted-full",
+        "gparted-full"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "grokevt",
+      "groups": [
+        "detect",
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "0.5.0.6.1.r0.gfb16294",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "guymager",
+      "groups": [
+        "respond",
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "0.8.13",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "guymager",
+        "guymager",
+        "guymager"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "gvm",
+      "groups": [
+        "featured"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "BlackArch openvas and Nix gvm-tools/openvas-scanner are components only",
+      "caution": ""
+    },
+    {
+      "name": "hashdeep",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "4.4",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "hashdeep",
+        "hashdeep",
+        "hashdeep"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "hashrat",
+      "groups": [
+        "respond"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "1.15",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "hashrat",
+        "hashrat",
+        "hashrat"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "hb-honeypot",
+      "groups": [
+        "identify"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "hb-honeypot",
+        "hb-honeypot",
+        "hb-honeypot"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "impacket-scripts",
+      "groups": [
+        "respond"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {
+        "nix": [
+          [
+            "impacket",
+            [
+              "python313Packages.impacket",
+              "python313Packages.impacket",
+              "python314Packages.impacket"
+            ]
+          ]
+        ]
+      },
+      "alternative": "BlackArch impacket-ba; Nix pythonPackages.impacket",
+      "caution": ""
+    },
+    {
+      "name": "inetsim",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "1.3.2",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "jadx",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "jadx",
+        "jadx",
+        "jadx"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "javasnoop",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "1.1",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "kali-autopilot",
+      "groups": [
+        "identify"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "Kali-specific orchestration package; not available as a direct match",
+      "caution": ""
+    },
+    {
+      "name": "libhivex-bin",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {
+        "nix": [
+          [
+            "hivex",
+            [
+              "hivex",
+              "hivex",
+              "hivex"
+            ]
+          ]
+        ]
+      },
+      "alternative": "Nix hivex (related library/tools)",
+      "caution": ""
+    },
+    {
+      "name": "libsmali-java",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {
+        "nix": [
+          [
+            "smali",
+            [
+              "vimPlugins.nvim-treesitter-parsers.smali"
+            ]
+          ]
+        ]
+      },
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "lvm2",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "lvm2",
+        "lvm2",
+        "lvm2"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "lynis",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "lynis",
+        "lynis",
+        "lynis"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "mac-robber",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "1.02",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "mac-robber",
+        "mac-robber",
+        "mac-robber"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "magicrescue",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "v1.1.10.r8.gd9a5793",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "magicrescue",
+        "magicrescue",
+        "magicrescue"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "malcolm",
+      "groups": [
+        "featured"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "Upstream container deployment to investigate",
+      "caution": ""
+    },
+    {
+      "name": "maltego",
+      "groups": [
+        "identify"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "4.14.0",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "maltego",
+        "maltego",
+        "maltego"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "maryam",
+      "groups": [
+        "identify"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "v.2.5.3.r0.g2bb4ea2",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "md5deep",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "BlackArch hashdeep (related tool family)",
+      "caution": ""
+    },
+    {
+      "name": "mdbtools",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "738.823b32f",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "mdbtools",
+        "mdbtools",
+        "mdbtools"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "memdump",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "1.01",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "metacam",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "missidentify",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "1.0",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "missidentify",
+        "missidentify",
+        "missidentify"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "myrescue",
+      "groups": [
+        "recover",
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "0.9.8",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "myrescue",
+        "myrescue",
+        "myrescue"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "nasm",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "nasm",
+        "nasm",
+        "nasm",
+        "vimPlugins.nvim-treesitter-parsers.nasm"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "nasty",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "nasty",
+        "nasty",
+        "nasty"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "netsniff-ng",
+      "groups": [
+        "respond"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "netsniff-ng",
+        "netsniff-ng",
+        "netsniff-ng"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "nipper-ng",
+      "groups": [
+        "identify"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "BlackArch nipper is an older package; equivalence not verified",
+      "caution": ""
+    },
+    {
+      "name": "ollydbg",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "201g",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "openvas",
+      "groups": [
+        "featured"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "20250606",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "osquery",
+      "groups": [
+        "featured"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "osquery",
+        "osquery",
+        "osquery"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "osrframework",
+      "groups": [
+        "identify"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "parted",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "parted",
+        "parted",
+        "parted"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "pasco",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "20040505_1",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "pasco",
+        "pasco",
+        "pasco"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "pdf-parser",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "0.7.12",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "pdf-parser",
+        "pdf-parser",
+        "pdf-parser"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "pdfid",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "0.2.10",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "pdfid",
+        "pdfid",
+        "pdfid"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "plaso",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "polenum",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "polenum",
+        "polenum",
+        "polenum"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "pst-utils",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "python3-capstone",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "Nix python313Packages.capstone (Python bindings)",
+      "caution": ""
+    },
+    {
+      "name": "python3-dfdatetime",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "python3-dfvfs",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "python3-dfwinreg",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "python3-distorm3",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "radare2",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "radare2",
+        "radare2",
+        "radare2"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "readpe",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "recoverdm",
+      "groups": [
+        "recover",
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "0.20",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "recoverdm",
+        "recoverdm",
+        "recoverdm"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "recoverjpeg",
+      "groups": [
+        "recover",
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "2.6.3",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "recoverjpeg",
+        "recoverjpeg",
+        "recoverjpeg"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "reglookup",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "1.0.1+svn296.3.r0.gbc96ca3",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "regripper",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "119.ec96dd4",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "regripper",
+        "regripper",
+        "regripper"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "rephrase",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "rifiuti",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "rifiuti",
+        "rifiuti",
+        "rifiuti"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "rifiuti2",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "0.8.2",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "rizin-cutter",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {
+        "nix": [
+          [
+            "cutter",
+            [
+              "cutter",
+              "cutter",
+              "cutter"
+            ]
+          ]
+        ]
+      },
+      "alternative": "Nix cutter (Rizin-powered GUI)",
+      "caution": ""
+    },
+    {
+      "name": "rkhunter",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "rsakeyfind",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "1.0",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "rz-ghidra",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "cutterPlugins.rz-ghidra",
+        "cutterPlugins.rz-ghidra",
+        "cutterPlugins.rz-ghidra",
+        "rizinPlugins.rz-ghidra",
+        "rizinPlugins.rz-ghidra",
+        "rizinPlugins.rz-ghidra"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "safecopy",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "1.7",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "haskellPackages.safecopy",
+        "haskellPackages.safecopy",
+        "haskellPackages.safecopy",
+        "safecopy",
+        "safecopy",
+        "safecopy"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "samdump2",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "3.0.0",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "samdump2",
+        "samdump2",
+        "samdump2"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "scalpel",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "1.1687261",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "haskellPackages.scalpel",
+        "haskellPackages.scalpel",
+        "haskellPackages.scalpel",
+        "rPackages.scalpel",
+        "rPackages.scalpel",
+        "scalpel"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "scrounge-ntfs",
+      "groups": [
+        "recover",
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "0.9",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "scrounge-ntfs",
+        "scrounge-ntfs",
+        "scrounge-ntfs"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "sentrypeer",
+      "groups": [
+        "detect"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "v3.0.0.r14.g02173c8",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "sigma",
+      "groups": [
+        "featured"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "0.20",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "sleuthkit",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "sleuthkit",
+        "sleuthkit",
+        "sleuthkit"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "snort",
+      "groups": [
+        "featured"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "2.9.20",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "snort",
+        "snort",
+        "snort"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "spiderfoot",
+      "groups": [
+        "identify"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "4.0",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "sqlitebrowser",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "sqlitebrowser",
+        "sqlitebrowser",
+        "sqlitebrowser"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "ssdeep",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "python313Packages.ssdeep",
+        "python313Packages.ssdeep",
+        "python314Packages.ssdeep",
+        "python314Packages.ssdeep",
+        "ssdeep",
+        "ssdeep"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "suricata",
+      "groups": [
+        "featured"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "6.0.20",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "suricata",
+        "suricata",
+        "suricata"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "tcpdump",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "tcpdump",
+        "tcpdump",
+        "tcpdump"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "tcpflow",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "tcpflow",
+        "tcpflow",
+        "tcpflow"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "tcpick",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "tcpreplay",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "tcpreplay",
+        "tcpreplay",
+        "tcpreplay"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "thehive",
+      "groups": [
+        "featured"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "Upstream container/source deployment to investigate",
+      "caution": ""
+    },
+    {
+      "name": "tiger",
+      "groups": [
+        "identify"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "3.2.3",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "haskellPackages.tiger",
+        "haskellPackages.tiger",
+        "haskellPackages.tiger",
+        "rPackages.tiger",
+        "rPackages.tiger",
+        "vimPlugins.nvim-treesitter-parsers.tiger"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "truecrack",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "35",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "truecrack",
+        "truecrack",
+        "truecrack",
+        "truecrack-cuda",
+        "truecrack-cuda"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "undbx",
+      "groups": [
+        "recover",
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "0.21.r3.g5e31c75",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "undbx",
+        "undbx",
+        "undbx"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "unhide",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "unhide",
+        "unhide",
+        "unhide"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "unrar | unar",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "Kali alternative dependency; audit unrar and unar individually",
+      "caution": ""
+    },
+    {
+      "name": "upx-ucl",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "velociraptor",
+      "groups": [
+        "featured"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": "Nix rPackages.velociraptor is unrelated to the DFIR application."
+    },
+    {
+      "name": "vinetto",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "0.07beta",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "wapiti",
+      "groups": [
+        "identify"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "3.3.2.r10.g1e81698",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "wapiti",
+        "wapiti",
+        "wapiti"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "wazuh",
+      "groups": [
+        "featured"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "Upstream container deployment to investigate",
+      "caution": ""
+    },
+    {
+      "name": "wce",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "1.41beta",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "rPackages.WCE",
+        "rPackages.WCE"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "winregfs",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "wireshark",
+      "groups": [
+        "forensics",
+        "featured"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "wireshark"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "witnessme",
+      "groups": [
+        "identify"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "witnessme",
+        "witnessme",
+        "witnessme"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "xmount",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "xplico",
+      "groups": [
+        "forensics"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "1.2.2",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "yara",
+      "groups": [
+        "forensics",
+        "featured"
+      ],
+      "preferred": "nix",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "yara",
+        "yara",
+        "yara"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    },
+    {
+      "name": "zaproxy",
+      "groups": [
+        "identify"
+      ],
+      "preferred": "unverified",
+      "blackarch": false,
+      "chaotic": false,
+      "nix": false,
+      "blackarch_version": "",
+      "chaotic_version": "",
+      "nix_attributes": [],
+      "aliases": {},
+      "alternative": "",
+      "caution": "Nix pythonPackages.zaproxy is the OWASP ZAP API client, NOT the scanner."
+    },
+    {
+      "name": "zeek",
+      "groups": [
+        "featured"
+      ],
+      "preferred": "blackarch",
+      "blackarch": true,
+      "chaotic": false,
+      "nix": true,
+      "blackarch_version": "v9.1.0.dev.r465.g1638b40",
+      "chaotic_version": "",
+      "nix_attributes": [
+        "python313Packages.zeek",
+        "python314Packages.zeek",
+        "zeek",
+        "zeek",
+        "zeek"
+      ],
+      "aliases": {},
+      "alternative": "",
+      "caution": ""
+    }
+  ]
+}

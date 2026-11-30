@@ -1,0 +1,142 @@
+tool,kali_groups,blackarch_exact,chaotic_exact,nix_matching,preferred_exact,alternative_to_review,caution,blackarch_version,chaotic_version,nix_attributes
+7zip,forensics,0,0,0,unverified,Nix p7zip (alternative packaging),,,,
+afflib-tools,forensics,0,0,0,unverified,BlackArch afflib; verify included tools,,,,
+amass,identify,1,0,1,blackarch,,,v5.1.3.r0.ga284d25,,amass;amass;amass
+apktool,forensics,0,0,1,nix,,,,,apktool;apktool;apktool
+arkime,featured,0,0,0,unverified,Upstream source/container deployment to investigate,,,,
+assetfinder,identify,1,0,1,blackarch,,,v0.1.1.r0.g4e95d87,,assetfinder;assetfinder;assetfinder
+autopsy,forensics,1,0,1,blackarch,,,4.23.1,,autopsy;autopsy;autopsy
+binwalk,forensics,0,0,1,nix,,,,,binwalk;binwalk;binwalk
+binwalk3,forensics,0,0,1,nix,,,,,python313Packages.binwalk3;python313Packages.binwalk3;python314Packages.binwalk3;python314Packages.binwalk3
+bulk-extractor,forensics,1,0,0,blackarch,,,1562.1c67a75,,
+bytecode-viewer,forensics,1,1,1,blackarch,,,2.12,2.13.2-1,bytecode-viewer;bytecode-viewer;bytecode-viewer
+cabextract,forensics,0,0,1,nix,,,,,cabextract;cabextract;cabextract
+chkrootkit,forensics,1,1,0,blackarch,,,0.59,0.59-1,
+cisco-auditing-tool,identify,1,0,0,blackarch,,,1,,
+clamav,protect,0,0,1,nix,,,,,clamav;clamav;clamav
+creddump7,forensics,0,0,0,unverified,,,,,
+cryptsetup,protect,0,0,1,nix,,,,,cryptsetup;cryptsetup;cryptsetup
+cryptsetup-initramfs,protect,0,0,0,unverified,"Kali/Debian initramfs integration, not a standalone Arch package",,,,
+cryptsetup-nuke-password,protect,0,0,0,unverified,"Kali-specific cryptsetup extension, no verified equivalent",,,,
+cyberchef,featured,0,0,1,nix,,,,,cyberchef;cyberchef;cyberchef
+dc3dd,forensics,1,0,1,blackarch,,,7.2.646,,dc3dd;dc3dd;dc3dd
+dcfldd,forensics,1,0,1,blackarch,,,1.9.3,,dcfldd;dcfldd;dcfldd
+ddrescue,recover;forensics,0,0,1,nix,,,,,ddrescue;ddrescue;ddrescue
+defectdojo,identify,0,0,0,unverified,Upstream container/source deployment recommended,,,,
+dumpzilla,forensics,1,0,0,blackarch,,,03152013,,
+edb-debugger,forensics,0,0,0,unverified,BlackArch edb; Nix edb,,,,
+elastic,featured,0,0,0,unverified,Chaotic elasticsearch is a component; not the full Elastic Security stack,"Nix elastic is an animation library, not Elastic Security. Chaotic elasticsearch is only one component.",,,
+elastic-agent,featured,0,0,0,unverified,,,,,
+ewf-tools,respond;forensics,0,0,0,unverified,Nix libewf; verify ewf command tools,,,,
+exifprobe,forensics,0,0,1,nix,,,,,exifprobe;exifprobe;exifprobe
+exiv2,forensics,0,0,1,nix,,,,,exiv2;exiv2;exiv2;python313Packages.exiv2;python313Packages.exiv2;python314Packages.exiv2
+exploitdb,identify,0,0,1,nix,,,,,exploitdb;exploitdb;exploitdb
+ext3grep,recover;forensics,0,0,1,nix,,,,,ext3grep;ext3grep;ext3grep
+ext4magic,forensics,1,0,1,blackarch,,,0.3.2,,ext4magic;ext4magic;ext4magic
+extundelete,recover;forensics,0,1,1,chaotic,,,,0.2.4-5,extundelete;extundelete;extundelete
+fcrackzip,forensics,0,0,1,nix,,,,,fcrackzip;fcrackzip;fcrackzip
+firmware-mod-kit,forensics,1,0,0,blackarch,,,0.99.r119.gc72f45d,,
+foremost,forensics,0,0,1,nix,,,,,foremost;foremost;foremost
+forensic-artifacts,forensics,0,0,0,unverified,,,,,
+forensics-colorize,forensics,0,0,0,unverified,,,,,
+fwbuilder,protect,0,0,1,nix,,,,,fwbuilder;fwbuilder;fwbuilder
+galleta,forensics,1,0,1,blackarch,,,20040505_1,,galleta;galleta;galleta
+gdb,forensics,0,0,1,nix,,,,,gdb;gdb;gdb
+ghidra,respond,0,0,1,nix,,,,,ghidra;ghidra;ghidra;ghidra-bin;ghidra-bin
+gpart,forensics,0,0,1,nix,,,,,gpart;gpart;gpart;rPackages.gpart;rPackages.gpart
+gparted,forensics,0,0,1,nix,,,,,gparted;gparted;gparted;gparted-full;gparted-full
+grokevt,detect;forensics,1,0,0,blackarch,,,0.5.0.6.1.r0.gfb16294,,
+guymager,respond;forensics,1,0,1,blackarch,,,0.8.13,,guymager;guymager;guymager
+gvm,featured,0,0,0,unverified,BlackArch openvas and Nix gvm-tools/openvas-scanner are components only,,,,
+hashdeep,forensics,1,0,1,blackarch,,,4.4,,hashdeep;hashdeep;hashdeep
+hashrat,respond,1,0,1,blackarch,,,1.15,,hashrat;hashrat;hashrat
+hb-honeypot,identify,0,0,1,nix,,,,,hb-honeypot;hb-honeypot;hb-honeypot
+impacket-scripts,respond,0,0,0,unverified,BlackArch impacket-ba; Nix pythonPackages.impacket,,,,
+inetsim,forensics,1,0,0,blackarch,,,1.3.2,,
+jadx,forensics,0,0,1,nix,,,,,jadx;jadx;jadx
+javasnoop,forensics,1,0,0,blackarch,,,1.1,,
+kali-autopilot,identify,0,0,0,unverified,Kali-specific orchestration package; not available as a direct match,,,,
+libhivex-bin,forensics,0,0,0,unverified,Nix hivex (related library/tools),,,,
+libsmali-java,forensics,0,0,0,unverified,,,,,
+lvm2,forensics,0,0,1,nix,,,,,lvm2;lvm2;lvm2
+lynis,forensics,0,0,1,nix,,,,,lynis;lynis;lynis
+mac-robber,forensics,1,0,1,blackarch,,,1.02,,mac-robber;mac-robber;mac-robber
+magicrescue,forensics,1,0,1,blackarch,,,v1.1.10.r8.gd9a5793,,magicrescue;magicrescue;magicrescue
+malcolm,featured,0,0,0,unverified,Upstream container deployment to investigate,,,,
+maltego,identify,1,0,1,blackarch,,,4.14.0,,maltego;maltego;maltego
+maryam,identify,1,0,0,blackarch,,,v.2.5.3.r0.g2bb4ea2,,
+md5deep,forensics,0,0,0,unverified,BlackArch hashdeep (related tool family),,,,
+mdbtools,forensics,1,0,1,blackarch,,,738.823b32f,,mdbtools;mdbtools;mdbtools
+memdump,forensics,1,0,0,blackarch,,,1.01,,
+metacam,forensics,0,0,0,unverified,,,,,
+missidentify,forensics,1,0,1,blackarch,,,1.0,,missidentify;missidentify;missidentify
+myrescue,recover;forensics,1,0,1,blackarch,,,0.9.8,,myrescue;myrescue;myrescue
+nasm,forensics,0,0,1,nix,,,,,nasm;nasm;nasm;vimPlugins.nvim-treesitter-parsers.nasm
+nasty,forensics,0,0,1,nix,,,,,nasty;nasty;nasty
+netsniff-ng,respond,0,0,1,nix,,,,,netsniff-ng;netsniff-ng;netsniff-ng
+nipper-ng,identify,0,0,0,unverified,BlackArch nipper is an older package; equivalence not verified,,,,
+ollydbg,forensics,1,0,0,blackarch,,,201g,,
+openvas,featured,1,0,0,blackarch,,,20250606,,
+osquery,featured,0,0,1,nix,,,,,osquery;osquery;osquery
+osrframework,identify,0,0,0,unverified,,,,,
+parted,forensics,0,0,1,nix,,,,,parted;parted;parted
+pasco,forensics,1,0,1,blackarch,,,20040505_1,,pasco;pasco;pasco
+pdf-parser,forensics,1,0,1,blackarch,,,0.7.12,,pdf-parser;pdf-parser;pdf-parser
+pdfid,forensics,1,0,1,blackarch,,,0.2.10,,pdfid;pdfid;pdfid
+plaso,forensics,0,0,0,unverified,,,,,
+polenum,forensics,0,0,1,nix,,,,,polenum;polenum;polenum
+pst-utils,forensics,0,0,0,unverified,,,,,
+python3-capstone,forensics,0,0,0,unverified,Nix python313Packages.capstone (Python bindings),,,,
+python3-dfdatetime,forensics,0,0,0,unverified,,,,,
+python3-dfvfs,forensics,0,0,0,unverified,,,,,
+python3-dfwinreg,forensics,0,0,0,unverified,,,,,
+python3-distorm3,forensics,0,0,0,unverified,,,,,
+radare2,forensics,0,0,1,nix,,,,,radare2;radare2;radare2
+readpe,forensics,0,0,0,unverified,,,,,
+recoverdm,recover;forensics,1,0,1,blackarch,,,0.20,,recoverdm;recoverdm;recoverdm
+recoverjpeg,recover;forensics,1,0,1,blackarch,,,2.6.3,,recoverjpeg;recoverjpeg;recoverjpeg
+reglookup,forensics,1,0,0,blackarch,,,1.0.1+svn296.3.r0.gbc96ca3,,
+regripper,forensics,1,0,1,blackarch,,,119.ec96dd4,,regripper;regripper;regripper
+rephrase,forensics,0,0,0,unverified,,,,,
+rifiuti,forensics,0,0,1,nix,,,,,rifiuti;rifiuti;rifiuti
+rifiuti2,forensics,1,0,0,blackarch,,,0.8.2,,
+rizin-cutter,forensics,0,0,0,unverified,Nix cutter (Rizin-powered GUI),,,,
+rkhunter,forensics,0,0,0,unverified,,,,,
+rsakeyfind,forensics,1,0,0,blackarch,,,1.0,,
+rz-ghidra,forensics,0,0,1,nix,,,,,cutterPlugins.rz-ghidra;cutterPlugins.rz-ghidra;cutterPlugins.rz-ghidra;rizinPlugins.rz-ghidra;rizinPlugins.rz-ghidra;rizinPlugins.rz-ghidra
+safecopy,forensics,1,0,1,blackarch,,,1.7,,haskellPackages.safecopy;haskellPackages.safecopy;haskellPackages.safecopy;safecopy;safecopy;safecopy
+samdump2,forensics,1,0,1,blackarch,,,3.0.0,,samdump2;samdump2;samdump2
+scalpel,forensics,1,0,1,blackarch,,,1.1687261,,haskellPackages.scalpel;haskellPackages.scalpel;haskellPackages.scalpel;rPackages.scalpel;rPackages.scalpel;scalpel
+scrounge-ntfs,recover;forensics,1,0,1,blackarch,,,0.9,,scrounge-ntfs;scrounge-ntfs;scrounge-ntfs
+sentrypeer,detect,1,0,0,blackarch,,,v3.0.0.r14.g02173c8,,
+sigma,featured,1,0,0,blackarch,,,0.20,,
+sleuthkit,forensics,0,0,1,nix,,,,,sleuthkit;sleuthkit;sleuthkit
+snort,featured,1,0,1,blackarch,,,2.9.20,,snort;snort;snort
+spiderfoot,identify,1,0,0,blackarch,,,4.0,,
+sqlitebrowser,forensics,0,0,1,nix,,,,,sqlitebrowser;sqlitebrowser;sqlitebrowser
+ssdeep,forensics,0,0,1,nix,,,,,python313Packages.ssdeep;python313Packages.ssdeep;python314Packages.ssdeep;python314Packages.ssdeep;ssdeep;ssdeep
+suricata,featured,1,0,1,blackarch,,,6.0.20,,suricata;suricata;suricata
+tcpdump,forensics,0,0,1,nix,,,,,tcpdump;tcpdump;tcpdump
+tcpflow,forensics,0,0,1,nix,,,,,tcpflow;tcpflow;tcpflow
+tcpick,forensics,0,0,0,unverified,,,,,
+tcpreplay,forensics,0,0,1,nix,,,,,tcpreplay;tcpreplay;tcpreplay
+thehive,featured,0,0,0,unverified,Upstream container/source deployment to investigate,,,,
+tiger,identify,1,0,1,blackarch,,,3.2.3,,haskellPackages.tiger;haskellPackages.tiger;haskellPackages.tiger;rPackages.tiger;rPackages.tiger;vimPlugins.nvim-treesitter-parsers.tiger
+truecrack,forensics,1,0,1,blackarch,,,35,,truecrack;truecrack;truecrack;truecrack-cuda;truecrack-cuda
+undbx,recover;forensics,1,0,1,blackarch,,,0.21.r3.g5e31c75,,undbx;undbx;undbx
+unhide,forensics,0,0,1,nix,,,,,unhide;unhide;unhide
+unrar | unar,forensics,0,0,0,unverified,Kali alternative dependency; audit unrar and unar individually,,,,
+upx-ucl,forensics,0,0,0,unverified,,,,,
+velociraptor,featured,0,0,0,unverified,,Nix rPackages.velociraptor is unrelated to the DFIR application.,,,
+vinetto,forensics,1,0,0,blackarch,,,0.07beta,,
+wapiti,identify,1,0,1,blackarch,,,3.3.2.r10.g1e81698,,wapiti;wapiti;wapiti
+wazuh,featured,0,0,0,unverified,Upstream container deployment to investigate,,,,
+wce,forensics,1,0,1,blackarch,,,1.41beta,,rPackages.WCE;rPackages.WCE
+winregfs,forensics,0,0,0,unverified,,,,,
+wireshark,forensics;featured,0,0,1,nix,,,,,wireshark
+witnessme,identify,0,0,1,nix,,,,,witnessme;witnessme;witnessme
+xmount,forensics,0,0,0,unverified,,,,,
+xplico,forensics,1,0,0,blackarch,,,1.2.2,,
+yara,forensics;featured,0,0,1,nix,,,,,yara;yara;yara
+zaproxy,identify,0,0,0,unverified,,"Nix pythonPackages.zaproxy is the OWASP ZAP API client, NOT the scanner.",,,
+zeek,featured,1,0,1,blackarch,,,v9.1.0.dev.r465.g1638b40,,python313Packages.zeek;python314Packages.zeek;zeek;zeek;zeek
