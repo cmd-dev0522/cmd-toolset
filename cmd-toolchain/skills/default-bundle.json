@@ -6,8 +6,8 @@
   },
   {
     "source": "cli-anything",
-    "path": "cursor-plugin/skills/cli-anything-generator",
-    "name": "cli-anything-generator"
+    "path": "codex-skill",
+    "name": "cli-anything"
   },
   {
     "source": "fast-anything",
@@ -22,7 +22,8 @@
   {
     "source": "handoff-tracking",
     "path": "skills/handoff",
-    "name": "handoff-tracking"
+    "name": "handoff-tracking",
+    "alias_from": "handoff"
   },
   {
     "source": "humanizer",
@@ -192,7 +193,8 @@
   {
     "source": "understand-anything",
     "path": "understand-anything-plugin/skills/understand",
-    "name": "understand"
+    "name": "understand",
+    "runtime_note": "CMD Toolset integration: run the agent with cmd-toolset-runtime or use cmd-toolset-runtime for every helper command. Resolve CMD_TOOLSET_UNDERSTAND_ROOT inside that runtime and use that directory as PLUGIN_ROOT. Run Node helpers from PLUGIN_ROOT/skills/understand, not the copied discovery directory. The shared plugin is prebuilt and read-only to ordinary users; do not rebuild or install into it."
   },
   {
     "source": "unslop",
