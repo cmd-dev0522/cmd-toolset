@@ -42,3 +42,7 @@ Repository setup is explicit, signed and can require a full Arch upgrade. Instal
 
 Mise owns Node/pnpm/Rust; Pixi owns Python and application dependencies. Native OS packages remain under pacman. Development-only commands: `cd cmd-toolchain && pixi run --locked test`.
 Merge main into cachy and athena; do not merge extensions back into main.
+
+## Agent skills
+
+The core includes a pinned catalog of 14 upstream skill projects. Run `cmd-toolset-cli skills list` and `cmd-toolset-cli skills discover <name>` to inspect available skills. Stage and review before explicit per-user activation; see [skill management](cmd-toolchain/skills/README.md).

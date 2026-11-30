@@ -2,75 +2,89 @@
   {
     "name": "karpathy-skills",
     "repository": "multica-ai/andrej-karpathy-skills",
-    "status": "review-required"
+    "status": "source-verified-review-required",
+    "commit": "2c606141936f1eeef17fa3043a72095b4765b9c2"
   },
   {
     "name": "matt-pocock-skills",
     "repository": "mattpocock/skills",
-    "status": "review-required"
+    "status": "source-verified-review-required",
+    "commit": "9d775f407fb793553675fbe2c12749c89263825d"
   },
   {
     "name": "rea",
     "repository": "morluto/rea",
-    "status": "review-required"
+    "status": "source-verified-review-required",
+    "commit": "f5055cd2ed46a6d3bab28e8f90d82fd9381a5dbe"
   },
   {
     "name": "ponytail",
     "repository": "DietrichGebert/ponytail",
-    "status": "review-required"
+    "status": "source-verified-review-required",
+    "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10"
   },
   {
     "name": "caveman",
     "repository": "JuliusBrussee/caveman",
-    "status": "review-required"
+    "status": "source-verified-review-required",
+    "commit": "41d4d9afb04a62a4ced3285326998b44895493b1"
   },
   {
     "name": "unslop",
     "repository": "cursor/plugins",
-    "status": "review-required",
-    "skill": "unslop"
+    "status": "source-verified-review-required",
+    "skill": "unslop",
+    "commit": "837719080ab799afe01f1ed142f0feb64a6302bf"
   },
   {
     "name": "safe-anything",
     "repository": "erkamyaman/safe-anything",
-    "status": "review-required"
+    "status": "source-verified-review-required",
+    "commit": "a3a6ae38a35c91b2563cb1efb5d2019396000262"
   },
   {
     "name": "fast-anything",
     "repository": "EL4CTEO/fast-anything",
-    "status": "review-required"
+    "status": "source-verified-review-required",
+    "commit": "c3e3dc5b5530ae158509b1208bafce6bc8d97643"
   },
   {
     "name": "handoff-tracking",
-    "repository": null,
-    "status": "source-unresolved",
-    "candidate": "divijshrivastava/handoff-skill"
+    "repository": "divijshrivastava/handoff-skill",
+    "status": "source-verified-review-required",
+    "commit": "2a612e5da85847ac5dd149776059ca6f8da1261e",
+    "selection_note": "Chosen candidate matching session handoff tracking; not an exact name match."
   },
   {
     "name": "cli-anything",
     "repository": "HKUDS/CLI-Anything",
-    "status": "review-required"
+    "status": "source-verified-review-required",
+    "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43"
   },
   {
     "name": "find-skills",
     "repository": "vercel-labs/skills",
-    "status": "review-required",
-    "skill": "find-skills"
+    "status": "source-verified-review-required",
+    "skill": "find-skills",
+    "commit": "281623211e5a315d8c60dc08bf5cd911c1d8fd46"
   },
   {
     "name": "skill-creator",
     "repository": "anthropics/skills",
-    "status": "review-required",
-    "skill": "skill-creator"
+    "status": "source-verified-review-required",
+    "skill": "skill-creator",
+    "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba"
   },
   {
     "name": "understand-anything",
     "repository": "Egonex-AI/Understand-Anything",
-    "status": "review-required"
+    "status": "source-verified-review-required",
+    "commit": "b232f356446295e4eaa05b9b285e08ce5cd5e8a0"
   },
   {
     "name": "humanizer",
     "repository": "blader/humanizer",
-    "status": "review-required"
+    "status": "source-verified-review-required",
+    "commit": "a32f24407364c74c812b43c15926d638bee1e072"
   }
 ]
