@@ -120,8 +120,18 @@ if [[ ! -f "$release/.ready" ]]; then
         export MISE_CACHE_DIR="$release/.mise/cache"
         export MISE_STATE_DIR="$release/.mise/state"
         export MISE_CONFIG_DIR="$release/.mise/config"
+        export MISE_RUSTUP_HOME="$release/.mise/rustup"
+        export MISE_CARGO_HOME="$release/.mise/cargo"
+        export RUSTUP_HOME="$MISE_RUSTUP_HOME"
+        export CARGO_HOME="$MISE_CARGO_HOME"
+        export RUSTUP_INIT_SKIP_PATH_CHECK=yes
         mise trust --yes "$PWD/mise.toml"
         mise install
+        mise exec -- node --version
+        mise exec -- pnpm --version
+        mise exec -- rustc --version
+        [[ "$(realpath "$(mise where rust)")" = "$release/"* ]] ||
+            { echo "Rust points outside the release." >&2; exit 1; }
         pixi install --locked
         pixi run --locked check >/dev/null
         pixi run --locked cli version
@@ -130,6 +140,12 @@ if [[ ! -f "$release/.ready" ]]; then
     )
     # Keep environments at their final path: no relocation of Pixi prefixes.
     find "$release" -type d -exec chmod a+rx {} +
+    # Pixi generates private, single-link conda-forge package metadata.
+    # These are public package records, not user credentials.
+    meta="$release/cmd-toolchain/.pixi/envs/default/conda-meta"
+    if [[ -d "$meta" ]]; then
+        find "$meta" -maxdepth 1 -type f -name '*.json' -links 1 -user "$(id -u)" -exec chmod a+r {} +
+    fi
     # Files installed with umask 022 must be readable by other users.
     if find "$release/cmd-toolchain/.pixi/envs/default" -type f ! -perm -004 -print -quit | grep -q .; then
         echo "Shared Pixi environment contains private files; refusing publication." >&2; exit 1
@@ -137,14 +153,14 @@ if [[ ! -f "$release/.ready" ]]; then
     printf '%s\n' "$sha" >"$release/.ready"
 fi
 # Check collisions before publishing. Never overwrite unrelated commands.
-for name in cmd-toolset cmd-toolset-cli cmd-toolchain; do
+for name in cmd-toolset cmd-toolset-cli cmd-toolchain cmd-toolset-runtime; do
     dest="$bin/$name"; target="$prefix/current/cmd-toolchain/$name"
     if [[ -e "$dest" || -L "$dest" ]]; then
         [[ -L "$dest" && "$(readlink "$dest")" = "$target" ]] ||
             { echo "Unrelated command exists: $dest; refusing overwrite." >&2; exit 1; }
     fi
 done
-for name in cmd-toolset cmd-toolset-cli cmd-toolchain; do
+for name in cmd-toolset cmd-toolset-cli cmd-toolchain cmd-toolset-runtime; do
     dest="$bin/$name"; target="$prefix/current/cmd-toolchain/$name"
     if [[ ! -L "$dest" ]]; then
         if $test_prefix; then ln -s -- "$target" "$dest"
