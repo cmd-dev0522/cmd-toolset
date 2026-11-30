@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""First-login user onboarding and account restoration in a single child.
+
+Run only as container root via an authorized Docker attach. Passwords are
+accepted through a TTY or stdin and never written in plaintext. On recreation
+the stored password *hash* is reapplied to a fresh Athena Core /etc/shadow.
+"""
+from __future__ import annotations
+
+import argparse
+import getpass
+import json
+import os
+from pathlib import Path
+import pwd
+import re
+import subprocess
+import sys
+import tempfile
+
+STATE = Path("/var/lib/cmd-athena-state/identity.json")
+USERNAME = re.compile(r"^[a-z_][a-z0-9_-]{1,30}$")
+UID = 1000
+
+TOOL_LINKS = {
+    ".config/atuin": "/persist/atuin/config",
+    ".local/share/atuin": "/persist/atuin/data",
+    ".config/mise": "/persist/mise/config",
+    ".local/share/mise": "/persist/mise/data",
+    ".config/pixi": "/persist/pixi/config",
+    ".pixi": "/persist/pixi/home",
+    ".config/nix": "/persist/nix-user/config",
+}
+
+def run(*argv, input_text=None):
+    subprocess.run(argv, input=input_text, text=True, check=True)
+
+def require_root():
+    if os.geteuid() != 0:
+        raise SystemExit("Use the authorized host attach command (Docker user root).")
+
+def validate_name(name):
+    if not USERNAME.fullmatch(name) or name in ("root", "nobody", "daemon"):
+        raise ValueError("Username must start with a lowercase letter or underscore; 2–31 characters.")
+    if len(name) < 2:
+        raise ValueError("Username must be at least two characters.")
+    return name
+
+def identity():
+    if STATE.is_symlink():
+        raise ValueError("Identity state is a symlink")
+    if not STATE.exists():
+        return None
+    if STATE.stat().st_mode & 0o077:
+        raise ValueError("Identity state is not private (requires mode 0600)")
+    value = json.loads(STATE.read_text(encoding="utf-8"))
+    if value.get("uid") != UID:
+        raise ValueError("Unexpected account identifier")
+    validate_name(value["username"])
+    if not isinstance(value.get("password_hash"), str) or not value["password_hash"].startswith("$"):
+        raise ValueError("Invalid saved password hash")
+    return value
+
+def link_user_tooling(username):
+    home = Path(pwd.getpwnam(username).pw_dir)
+    if not home.is_dir() or home.is_symlink():
+        raise ValueError("User home missing or unsafe")
+    os.chown(home, UID, UID)
+    os.chmod(home, 0o2770)
+    for relative, target in TOOL_LINKS.items():
+        destination = home / relative
+        source = Path(target)
+        source.mkdir(mode=0o2770, parents=True, exist_ok=True)
+        if source.is_symlink():
+            raise ValueError("Refusing symlinked persistent tooling path")
+        # The target directory has been mounted from this child's private host directory.
+        source.chmod(0o2770)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        parent = destination.parent
+        while parent != home and parent.is_relative_to(home):
+            if parent.is_symlink():
+                raise ValueError("Unsafe symlink in user home")
+            os.chown(parent, UID, UID)
+            os.chmod(parent, 0o2770)
+            parent = parent.parent
+        if destination.is_symlink():
+            if os.readlink(destination) != target:
+                raise ValueError(f"Unexpected existing tooling symlink: {relative}")
+        elif not destination.exists():
+            destination.symlink_to(source)
+        # Do not replace a pre-existing user config file or directory.
+
+def rename_user(username):
+    validate_name(username)
+    existing = pwd.getpwuid(UID)
+    previous = existing.pw_name
+    if username == previous:
+        link_user_tooling(username)
+        return
+    try:
+        other = pwd.getpwnam(username)
+    except KeyError:
+        other = None
+    if other is not None:
+        raise ValueError("New username is already taken")
+    target_home = Path("/home") / username
+    if target_home.exists() and target_home.is_symlink():
+        raise ValueError("Existing home is a symlink")
+    # After container recreation the home directory is already persisted;
+    # don't run usermod -m onto a nonempty existing destination.
+    command = ["usermod", "-l", username, "-d", str(target_home)]
+    if not target_home.exists():
+        command.append("-m")
+    command.append(previous)
+    run(*command)
+    # Rename the primary group (same numeric GID 1000).
+    if subprocess.run(["getent", "group", username], capture_output=True).returncode:
+        run("groupmod", "-n", username, "athena" if previous == "athena" else previous)
+    link_user_tooling(username)
+
+def read_shadow(username):
+    for line in Path("/etc/shadow").read_text(encoding="utf-8").splitlines():
+        if line.startswith(username + ":"):
+            return line.split(":")[1]
+    raise RuntimeError("Account not found in shadow database")
+
+def apply_password(username, password, *, encrypted=False):
+    if not encrypted:
+        if len(password) < 12 or len(password) > 256 or "\n" in password or ":" in password:
+            raise ValueError("Password must contain 12–256 characters and no colon or newline")
+    run(*(["chpasswd", "-e"] if encrypted else ["chpasswd"]),
+        input_text=username + ":" + password + "\n")
+
+def save_identity(username):
+    STATE.parent.mkdir(mode=0o2770, parents=True, exist_ok=True)
+    if STATE.is_symlink():
+        raise ValueError("Refusing symlinked identity file")
+    value = json.dumps({
+        "version": 1, "uid": UID, "username": username,
+        "password_hash": read_shadow(username),
+    }, sort_keys=True) + "\n"
+    descriptor, temporary = tempfile.mkstemp(prefix=".identity-", dir=STATE.parent)
+    try:
+        os.fchmod(descriptor, 0o600)
+        with os.fdopen(descriptor, "w", encoding="utf-8") as output:
+            output.write(value)
+        os.replace(temporary, STATE)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+def configure(username, password):
+    require_root()
+    username = validate_name(username)
+    if identity() is not None:
+        raise ValueError("Account is already provisioned; refusing to overwrite its credentials")
+    # Validate before touching passwd/group/home files. An invalid password
+    # must never leave a renamed but unconfigured account behind.
+    if len(password) < 12 or len(password) > 256 or "\n" in password or ":" in password:
+        raise ValueError("Password must contain 12–256 characters and no colon or newline")
+    original = pwd.getpwuid(UID).pw_name
+    try:
+        rename_user(username)
+        apply_password(username, password)
+        save_identity(username)
+    except BaseException:
+        if pwd.getpwuid(UID).pw_name != original:
+            try:
+                rename_user(original)
+            except Exception:
+                # Preserve the original error for recovery; don't hide it.
+                pass
+        raise
+
+def restore():
+    require_root()
+    stored = identity()
+    if stored is None:
+        link_user_tooling("athena")
+        return "athena"
+    username = stored["username"]
+    rename_user(username)
+    apply_password(username, stored["password_hash"], encrypted=True)
+    return username
+
+def login():
+    require_root()
+    stored = identity()
+    if stored is None:
+        if not sys.stdin.isatty():
+            raise SystemExit("A terminal is required. Use scripts/attach.sh <child-name>.")
+        print("\nCMD-Athena — First Login Setup")
+        print("Choose a Linux username and password for this CHILD only.")
+        print("It does not change the Odoo administrator or Docker host user.\n")
+        username = input("Linux username [athena]: ").strip() or "athena"
+        validate_name(username)
+        password = getpass.getpass("New password (12+ characters): ")
+        confirmation = getpass.getpass("Confirm password: ")
+        if password != confirmation:
+            raise SystemExit("Passwords did not match; no account changes were made")
+        configure(username, password)
+        print(f"\nAccount {username!r} configured. Login shell starting.")
+    else:
+        username = restore()
+    os.execvp("runuser", ["runuser", "-l", username])
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("command", choices=("restore", "login", "status", "configure"))
+    parser.add_argument("--username")
+    parser.add_argument("--password-stdin", action="store_true")
+    args = parser.parse_args()
+    if args.command == "restore":
+        print(json.dumps({"username": restore(), "configured": identity() is not None}))
+    elif args.command == "status":
+        print(json.dumps({"configured": identity() is not None,
+                          "username": (identity() or {}).get("username", "athena")}))
+    elif args.command == "login":
+        login()
+    else:
+        require_root()
+        if not args.username or not args.password_stdin:
+            raise SystemExit("Noninteractive setup requires --username and --password-stdin")
+        configure(validate_name(args.username), sys.stdin.readline().rstrip("\n"))
+        print("Account configured; password not printed")
+
+if __name__ == "__main__":
+    main()

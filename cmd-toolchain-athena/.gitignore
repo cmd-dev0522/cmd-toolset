@@ -1,0 +1,23 @@
+# Generated files and local private state
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+dist/
+build/
+backups/
+.env
+.env.*
+!.env.example
+*.log
+*.sqlite
+*.db
+*.zip
+*.tar.gz
+*.pem
+*.key
+secrets/
+instances/
+**/.pixi/
+**/node_modules/
