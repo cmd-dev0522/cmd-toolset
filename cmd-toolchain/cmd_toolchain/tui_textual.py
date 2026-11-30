@@ -256,6 +256,8 @@ class CMDToolsetTextual(App[list[str] | None]):
         Binding("f1", "help", "Help"),
         *[Binding(str((index + 1) % 10), f"switch_section({index})",
                   f"Tab {index + 1}", show=False) for index in range(10)],
+        Binding("f6", "switch_section(10)", "Kali Purple"),
+        Binding("f7", "switch_section(11)", "Athena roles"),
     ]
 
     def __init__(self, profile, extension, settings: Settings, catalog):
@@ -313,7 +315,7 @@ class CMDToolsetTextual(App[list[str] | None]):
         section = SECTIONS[index]
         self.query_one("#heading", Static).update(section.upper())
         filter_box = self.query_one("#filter", Input)
-        filter_box.display = section in PACKAGES
+        filter_box.display = section in PACKAGES or section == "Kali Purple"
         body = self.query_one("#details", VerticalScroll)
         self._redrawing = True
         try:
@@ -336,6 +338,30 @@ class CMDToolsetTextual(App[list[str] | None]):
                         id=widget_id, classes="package-toggle"
                     ))
                 await body.mount(*(widgets or [Static("No packages match your filter.", classes="panel-text")]))
+            elif section == "Repositories":
+                from .repository_setup import sources_for
+                widgets = [Static(self.section_text(section), classes="panel-text"),
+                           Checkbox("Enable repository setup on APPLY", value=self.settings.repo_setup_enabled, id="repo-enabled")]
+                widgets += [Checkbox(label, value=key in self.settings.repo_sources,
+                                     id="repo-" + key) for key, label in sources_for(self.profile, self.extension)]
+                widgets += [Checkbox("Configure Flathub", value=self.settings.configure_flatpak, id="repo-flathub"),
+                            Checkbox("Multi-user Nix", value=self.settings.nix_scope == "multi-user", id="repo-nix-multi")]
+                await body.mount(*widgets)
+            elif section == "Kali Purple":
+                from .kali_purple import inventory as purple_inventory
+                needle = filter_box.value.casefold().strip()
+                rows = [x for x in purple_inventory()["tools"] if not needle or needle in
+                        (x["id"] + " " + str(x.get("name", "")) + " " + str(x.get("short_description", ""))).casefold()]
+                widgets = [Static(f"{len(rows)} matches; showing first 40. Search by name or tool ID. Selected: {len(self.settings.kali_purple_tools)}", classes="panel-text")]
+                widgets += [Checkbox(x["id"] + " — " + str(x.get("short_description", "")),
+                                     value=x["id"] in self.settings.kali_purple_tools, id="purple-" + x["id"]) for x in rows[:40]]
+                await body.mount(*widgets)
+            elif section == "Athena roles":
+                from .cyber_roles import inventory as role_inventory
+                from .cyber_roles import ROLE_IDS, ROLE_LABELS
+                await body.mount(Static("Select Athena cybersecurity roles for Arch. Repository changes require APPLY.", classes="panel-text"),
+                                 *[Checkbox(ROLE_LABELS[role], value=role in self.settings.athena_roles,
+                                            id="role-" + role) for role in ROLE_IDS])
             elif section == "Settings":
                 await body.mount(
                     Static(self.section_text(section), classes="panel-text"),
@@ -420,7 +446,7 @@ class CMDToolsetTextual(App[list[str] | None]):
             await self.show_section(event.option_index)
 
     async def on_input_changed(self, event: Input.Changed) -> None:
-        if event.input.id == "filter" and SECTIONS[self.section] in PACKAGES:
+        if event.input.id == "filter" and (SECTIONS[self.section] in PACKAGES or SECTIONS[self.section] == "Kali Purple"):
             await self.show_section(self.section)
         elif event.input.id == "prefix" and PREFIX.fullmatch(event.value):
             self.settings.prefix = event.value
@@ -430,7 +456,29 @@ class CMDToolsetTextual(App[list[str] | None]):
     def on_checkbox_changed(self, event: Checkbox.Changed) -> None:
         if self._redrawing:
             return
-        package = self.package_by_widget.get(event.checkbox.id or "")
+        key = event.checkbox.id or ""
+        if key.startswith(("repo-", "purple-", "role-")):
+            if key == "repo-enabled":
+                self.settings.repo_setup_enabled = event.value
+            elif key == "repo-flathub":
+                self.settings.configure_flatpak = event.value
+                if event.value and "flatpak" not in self.settings.repo_sources:
+                    self.settings.repo_sources.append("flatpak")
+            elif key == "repo-nix-multi":
+                self.settings.nix_scope = "multi-user" if event.value else "single-user"
+            else:
+                prefix, value = key.split("-", 1)
+                values = {"repo": self.settings.repo_sources, "purple": self.settings.kali_purple_tools,
+                          "role": self.settings.athena_roles}[prefix]
+                if event.value and value not in values:
+                    values.append(value)
+                elif not event.value and value in values:
+                    values.remove(value)
+                    if prefix == "repo" and value == "flatpak":
+                        self.settings.configure_flatpak = False
+            self.status("Selection updated · Ctrl+P review · Ctrl+S save")
+            return
+        package = self.package_by_widget.get(key)
         if not package:
             return
         if event.value and package not in self.settings.selected:
@@ -450,28 +498,56 @@ class CMDToolsetTextual(App[list[str] | None]):
         if handler is not None:
             handler()
 
-    def action_preview(self) -> None:
-        packages = selected_packages(self.settings)
-        if not packages:
-            self.status("Select packages first.")
-            return
+    def _selection(self):
+        return dict(action="install_selection", packages=selected_packages(self.settings),
+                    addons=list(self.settings.container_addons), roles=list(self.settings.athena_roles),
+                    engines=list(self.settings.container_engines), kali_tools=list(self.settings.kali_purple_tools),
+                    repo_setup_enabled=self.settings.repo_setup_enabled, repo_sources=list(self.settings.repo_sources),
+                    configure_flatpak=self.settings.configure_flatpak, nix_scope=self.settings.nix_scope,
+                    post_verify=True)
+
+    def _review_items(self):
+        data = self._selection()
         from .install import command
+        from .repository_runtime import action_plan
+        items = []
+        packages = data["packages"]
+        if packages:
+            items += [" ".join(command(self.profile, packages[i:i+48])) for i in range(0, len(packages), 48)]
+        repo = action_plan(data["repo_sources"], enabled=data["repo_setup_enabled"],
+                           configure_flatpak=data["configure_flatpak"], nix_scope=data["nix_scope"],
+                           profile=self.profile, extension=self.extension)
+        items += [x["label"] for x in repo["actions"]]
+        items += ["DEFERRED " + str(x) for x in repo["deferred"].values()]
+        if repo["requires_full_upgrade"]:
+            items.append("FULL SYSTEM UPGRADE required before package installation")
+        items += ["Athena role: " + x for x in data["roles"]]
+        items += ["Kali Purple: " + x for x in data["kali_tools"]]
+        items += ["Container addon: " + x for x in data["addons"]]
+        items += ["Container engine: " + x for x in data["engines"]]
+        return items
+
+    def action_preview(self) -> None:
         try:
-            self.status("Preview: " + " ".join(command(self.profile, packages)))
+            items = self._review_items()
+            self.status("Preview: " + "; ".join(items) if items else "Select packages or repositories first.")
         except ValueError as exc:
             self.status("Invalid install: " + str(exc))
 
     def action_install(self) -> None:
-        packages = selected_packages(self.settings)
-        if not packages:
-            self.status("Select packages first.")
+        try:
+            items = self._review_items()
+        except ValueError as exc:
+            self.status("Invalid install: " + str(exc))
             return
-        # Only a deliberate modal approval can return an installation request.
-        self.push_screen(ConfirmInstall(packages), self._on_confirmation)
+        if not items:
+            self.status("Select packages or repositories first.")
+            return
+        self.push_screen(ConfirmInstall(items), self._on_confirmation)
 
     def _on_confirmation(self, approved: bool) -> None:
         if approved:
-            self.exit(result=selected_packages(self.settings))
+            self.exit(result=self._selection())
         else:
             self.status("Installation cancelled. Nothing changed.")
 

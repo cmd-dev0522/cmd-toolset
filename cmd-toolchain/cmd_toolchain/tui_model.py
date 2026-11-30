@@ -15,7 +15,8 @@ DISPLAY_MODES = ("headless", "wayland", "x11")
 DESKTOP_COMPONENTS = ("cosmic", "hyprland")
 SERVER_COMPONENTS = ("sway", "labwc", "lxqt", "i3")
 SECTIONS = ("Overview", "Native packages", "Applications", "Security",
-            "Repositories", "Containers", "OS extension", "Themes", "Settings", "Help")
+            "Repositories", "Containers", "OS extension", "Themes", "Settings", "Help",
+            "Kali Purple", "Athena roles")
 PACKAGES = {"Native packages": "native", "Applications": "extended", "Security": "security"}
 PACKAGE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.+_-]*$")
 PREFIX = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,23}$")
@@ -104,7 +105,7 @@ def check_settings(obj):
         for name, enabled in obj.stage_selections.items()
     ):
         raise ValueError("Invalid stage summary selections")
-    if not isinstance(obj.selected, list) or len(obj.selected) > 128 or any(
+    if not isinstance(obj.selected, list) or len(obj.selected) > 500 or any(
         not isinstance(pkg, str) or not PACKAGE_NAME.fullmatch(pkg) for pkg in obj.selected
     ):
         raise ValueError("Invalid selected package name")
@@ -176,17 +177,10 @@ def save_settings(value: Settings, path: Path = CONFIG_FILE):
     return path
 
 def catalog_path(profile, workspace=None):
-    if profile.variant != "cachyos":
+    if profile.family != "arch":
         return None
-    base = Path(workspace) if workspace else Path(__file__).resolve().parents[2]
-    result = base / "cmd-toolchain-cachy/config/packages.json"
-    if result.is_symlink():
-        return None
-    if not result.is_file():
-        if workspace is not None:
-            return None
-        return Path(__file__).resolve().parent / "data/packages.json"
-    return result
+    result = Path(__file__).resolve().parent / "data/packages.json"
+    return result if result.is_file() and not result.is_symlink() else None
 
 def load_catalog(profile, workspace=None):
     path = catalog_path(profile, workspace)
@@ -194,7 +188,7 @@ def load_catalog(profile, workspace=None):
         return []
     data = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
-        raise ValueError("Invalid CachyOS package catalog")
+        raise ValueError("Invalid Arch package catalog")
     entries = []
     for section, key in PACKAGES.items():
         raw = data.get(key, [])
