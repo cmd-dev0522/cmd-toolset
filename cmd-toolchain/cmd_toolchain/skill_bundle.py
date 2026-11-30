@@ -146,6 +146,22 @@ def adapted_skill(content, row):
     return b"---" + front + b"---" + body
 
 
+def adapted_files(content, row):
+    result = {}
+    if row.get("alias_from") or row.get("runtime_note"):
+        result["SKILL.md"] = adapted_skill(content, row)
+    old = row.get("alias_from")
+    metadata = content/"agents/openai.yaml"
+    if old and metadata.is_file():
+        raw = metadata.read_bytes()
+        raw = re.sub(rb"\$" + re.escape(old.encode()) + rb"(?![a-zA-Z0-9_-])",
+                     b"$" + row["name"].encode(), raw)
+        raw = re.sub(rb'(?m)^([ \t]*display_name:[ \t]*)"Handoff"[ \t]*$',
+                     rb'\1"Handoff Tracking"', raw)
+        result["agents/openai.yaml"] = raw
+    return result
+
+
 def entry_status(home,row,source,agent):
     stage=check_stage(home,row,source)
     dest=home/m.AGENTS[agent]/row["name"]
@@ -178,7 +194,7 @@ def entry_status(home,row,source,agent):
             if manifest.is_symlink(): raise ValueError("symlinked provenance")
             saved=json.loads(manifest.read_text())
             expected=dict(receipt["files"])
-            if row.get("alias_from") or row.get("runtime_note"): expected["SKILL.md"]=hashlib.sha256(adapted_skill(content,row)).hexdigest()
+            expected.update({k:hashlib.sha256(v).hexdigest() for k,v in adapted_files(content,row).items()})
             expected.update({NOTICE_DIR + "/" + k: v for k,v in m.manifest_for(stage/"notices").items()})
             actual=m.manifest_for(dest)
             actual.pop(PROVENANCE,None)
@@ -227,8 +243,8 @@ def activate(home,agent,selected,documentation_only=False):
             try:
                 if (dest/NOTICE_DIR).exists() or (dest/PROVENANCE).exists():
                     raise ValueError("Reserved provenance path in upstream skill")
-                if row.get("alias_from") or row.get("runtime_note"):
-                    (dest/"SKILL.md").write_bytes(adapted_skill(stage/"content",row))
+                for path,data in adapted_files(stage/"content",row).items():
+                    (dest/path).write_bytes(data)
                 shutil.copytree(stage/"notices",dest/NOTICE_DIR)
                 metadata={"name":row["name"],"commit":src["commit"],"repository":src["repository"],
                           "stage_id":stage.name,"alias_from":row.get("alias_from"),"files":m.manifest_for(dest)}
