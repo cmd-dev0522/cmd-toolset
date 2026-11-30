@@ -1,0 +1,25 @@
+{
+  "packages": [
+    "dolphin-emu",
+    "gamemode",
+    "gamescope",
+    "goverlay",
+    "heroic-games-launcher-bin",
+    "libretro-core-info",
+    "lutris",
+    "mangohud",
+    "prismlauncher",
+    "protonplus",
+    "protontricks",
+    "protonup-qt",
+    "retroarch",
+    "scummvm",
+    "steam",
+    "steam-devices",
+    "umu-launcher",
+    "wine",
+    "wine-meta",
+    "winetricks"
+  ],
+  "policy": "search-only; verified local pacman database availability is reported separately"
+}

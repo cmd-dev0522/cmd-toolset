@@ -1,3 +1,11 @@
+# CachyOS extension
+
+Inherits Arch core, including Athena, BlackArch, Chaotic-AUR and Kali Purple. Adds optional Garuda gaming search and the preserved classic UI compatibility adapter. Garuda is restricted to Sync/Search so normal pacman operations never use Garuda as an installation or upgrade source.
+
+Run `cmd-toolset-cli garuda-plan` to see gaming candidates and locally verified availability.
+
+## Historical notes
+
 # CachyOS extension — original classic Textual UI
 
 `cmd-toolset` automatically loads the original CMD-Cachy Textual layout from
