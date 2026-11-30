@@ -129,6 +129,23 @@ def prepare(home, selected=None):
                 results.append({"name":row["name"],"stage_id":stage.name,"notices":notices})
     return results
 
+def adapted_skill(content, row):
+    """Make a deterministic, limited local alias, keeping upstream stage intact."""
+    raw = (content/"SKILL.md").read_bytes()
+    old = row.get("alias_from")
+    note = row.get("runtime_note")
+    if not old and not note: return raw
+    pattern = rb"(?m)^name:[ \t]*" + re.escape((old or "").encode()) + rb"[ \t]*$"
+    header, front, body = raw.split(b"---", 2)
+    if header != b"": raise ValueError("Missing skill frontmatter")
+    if old:
+        front, count = re.subn(pattern, b"name: " + row["name"].encode(), front)
+        if count != 1: raise ValueError("Cannot apply declared skill alias")
+    if note:
+        body = b"\n\n" + note.encode() + b"\n" + body
+    return b"---" + front + b"---" + body
+
+
 def entry_status(home,row,source,agent):
     stage=check_stage(home,row,source)
     dest=home/m.AGENTS[agent]/row["name"]
@@ -146,7 +163,8 @@ def entry_status(home,row,source,agent):
     status["declared_name"]=match.group(1).strip("'\042") if match else None
     flags=status["review_flags"]
     if not match: flags.append("missing-skill-name")
-    if status["declared_name"]!=row["name"]: flags.append("declared-name-conflict")
+    if status["declared_name"]!=row["name"] and status["declared_name"]!=row.get("alias_from"): flags.append("declared-name-conflict")
+    if row.get("alias_from")==status["declared_name"]: flags.append("local-name-alias")
     if status["notice_evidence"]["state"]!="present": flags.append("missing-license-evidence")
     if source["name"]=="karpathy-skills": flags.append("README-license-declaration-only")
     if any(Path(f).suffix.lower() in CODE_EXT for f in receipt["files"]): flags.append("contains-code-or-active-content")
@@ -160,6 +178,7 @@ def entry_status(home,row,source,agent):
             if manifest.is_symlink(): raise ValueError("symlinked provenance")
             saved=json.loads(manifest.read_text())
             expected=dict(receipt["files"])
+            if row.get("alias_from") or row.get("runtime_note"): expected["SKILL.md"]=hashlib.sha256(adapted_skill(content,row)).hexdigest()
             expected.update({NOTICE_DIR + "/" + k: v for k,v in m.manifest_for(stage/"notices").items()})
             actual=m.manifest_for(dest)
             actual.pop(PROVENANCE,None)
@@ -208,9 +227,11 @@ def activate(home,agent,selected,documentation_only=False):
             try:
                 if (dest/NOTICE_DIR).exists() or (dest/PROVENANCE).exists():
                     raise ValueError("Reserved provenance path in upstream skill")
+                if row.get("alias_from") or row.get("runtime_note"):
+                    (dest/"SKILL.md").write_bytes(adapted_skill(stage/"content",row))
                 shutil.copytree(stage/"notices",dest/NOTICE_DIR)
                 metadata={"name":row["name"],"commit":src["commit"],"repository":src["repository"],
-                          "stage_id":stage.name,"files":m.manifest_for(dest)}
+                          "stage_id":stage.name,"alias_from":row.get("alias_from"),"files":m.manifest_for(dest)}
                 (dest/PROVENANCE).write_text(json.dumps(metadata,indent=2)+"\n")
             except BaseException:
                 shutil.rmtree(dest)

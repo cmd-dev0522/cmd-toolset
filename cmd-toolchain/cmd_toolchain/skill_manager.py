@@ -111,6 +111,39 @@ def stage_tree(repo, rows, skill_path, dest):
         raise ValueError("Missing SKILL.md")
     return manifest_for(dest)
 
+def vendor_cli_anything(repo, rows, dest):
+    """Copy the upstream Codex installer's documented methodology resources.
+    Do not execute its installer or copy plugin hooks.
+    """
+    mappings = {
+        "cli-anything-plugin/HARNESS.md": "references/HARNESS.md",
+        "docs/PREVIEW_PROTOCOL.md": "references/docs/PREVIEW_PROTOCOL.md",
+        **{"cli-anything-plugin/" + n: "scripts/" + n for n in
+           ("repl_skin.py", "preview_bundle.py", "skill_generator.py")},
+    }
+    prefixes = {"cli-anything-plugin/commands/": "references/commands/",
+                "cli-anything-plugin/guides/": "references/guides/",
+                "cli-anything-plugin/templates/": "scripts/templates/"}
+    for mode, kind, oid, raw in rows:
+        target = mappings.get(raw)
+        for prefix, new in prefixes.items():
+            if raw.startswith(prefix):
+                target = new + raw[len(prefix):]
+        if target is None: continue
+        if mode not in ("100644", "100755") or kind != "blob":
+            raise ValueError("Unsupported CLI Anything resource")
+        if int(git(repo, "cat-file", "-s", oid)) > MAX_FILE:
+            raise ValueError("CLI Anything resource exceeds size limit")
+        out = dest.joinpath(*safe_path(target).parts)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(git(repo, "cat-file", "blob", oid))
+        out.chmod(0o644)
+    for required in mappings.values():
+        if not (dest / required).is_file():
+            raise ValueError("Missing canonical resource: " + required)
+    return manifest_for(dest)
+
+
 def private_path(home, relative):
     path = home
     for part in relative.split("/"):
@@ -137,6 +170,8 @@ def store_stage(repo, commit, rows, row, path, home):
         content = temp / "content"
         content.mkdir()
         files = stage_tree(repo, rows, path, content)
+        if row["name"] == "cli-anything" and path == "codex-skill":
+            files = vendor_cli_anything(repo, rows, content)
         receipt = {"name": row["name"], "repository": row["repository"], "commit": commit,
                    "path": path, "files": files, "license_review_required": True}
         (temp / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
