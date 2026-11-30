@@ -17,6 +17,8 @@ From a clean committed checkout of the appropriate branch, run as the designated
 ./install.sh
 cmd-toolset
 cmd-toolset-cli doctor
+cmd-toolset-cli release
+cmd-toolset-runtime node --version
 ```
 
 The installer bootstraps missing git, Mise and Pixi via pacman, builds an isolated versioned release under /opt/cmd-toolset/releases, verifies the locked Pixi environment, and publishes one atomic current symlink. /usr/local/bin exposes the shared commands. Administrative permission is only required for initial host packages, directory provisioning and command links. No per-user venv or root-home install. Only the designated maintainer can change releases. Ordinary users retain private settings.

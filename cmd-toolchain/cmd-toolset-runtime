@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Execute the published release's managed runtime without changing user PATH globally.
+set -euo pipefail
+core="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
+release="$(dirname "$core")"
+data="$release/.mise/data/installs"
+[[ -d "$data" ]] || { echo "Managed release runtime unavailable; run install.sh." >&2; exit 1; }
+export RUSTUP_HOME="$release/.mise/rustup"
+export RUSTUP_TOOLCHAIN=1.91.1
+# Use real toolchain binaries, not rustup proxies that may mutate shared state.
+rust="$(find "$RUSTUP_HOME/toolchains" -mindepth 1 -maxdepth 1 -type d -name '1.91.1-*' -print -quit)"
+[[ -n "$rust" && -x "$rust/bin/rustc" ]] || { echo "Shared Rust toolchain missing." >&2; exit 1; }
+export PATH="$core/.pixi/envs/default/bin:$data/node/24.22.3/bin:$data/pnpm/10.34.9:$data/pnpm/10.34.9/bin:$rust/bin:$PATH"
+[[ $# -gt 0 ]] || { echo "Usage: cmd-toolset-runtime <command> [args...]"; exit 2; }
+exec "$@"

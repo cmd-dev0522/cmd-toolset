@@ -1,4 +1,4 @@
 [tools]
-node = "24"
-pnpm = "10"
-rust = "1.91"
+node = "24.22.3"
+pnpm = "10.34.9"
+rust = "1.91.1"
