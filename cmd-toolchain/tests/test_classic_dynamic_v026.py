@@ -11,7 +11,7 @@ from unittest.mock import patch, Mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 WORKSPACE = ROOT.parent
-ADAPTER = WORKSPACE / "cmd-toolchain-cachy/classic_ui.py"
+ADAPTER = WORKSPACE / "cmd-toolchain/classic/classic_ui.py"
 try:
     from textual.widgets import Checkbox, Select, Input, Static
 except ModuleNotFoundError as error:

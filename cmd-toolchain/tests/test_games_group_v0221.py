@@ -18,8 +18,8 @@ from cmd_toolchain.catalog_registry import (
 from cmd_toolchain.tui_model import Settings, read_settings, save_settings
 
 ROOT=Path(__file__).resolve().parents[2]
-UI=ROOT/"cmd-toolchain-cachy/classic_ui.py"
-EXT=ROOT/"cmd-toolchain-cachy/config/catalog_extensions/games.json"
+UI=ROOT/"cmd-toolchain/classic/classic_ui.py"
+EXT=ROOT/"cmd-toolchain/cmd_toolchain/data/catalog_extensions/games.json"
 PACKAGES={
     "steam","steam-devices","lutris","heroic-games-launcher-bin",
     "prismlauncher","proton-cachyos-slr","proton-cachyos-native",

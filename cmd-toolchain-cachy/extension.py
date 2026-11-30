@@ -4,7 +4,7 @@ import subprocess
 from pathlib import Path
 
 EXTENSION_ID = "cachyos"
-CATALOG = Path(__file__).resolve().parent / "config" / "packages.json"
+CATALOG = Path(__file__).resolve().parents[1] / "cmd-toolchain" / "cmd_toolchain" / "data" / "packages.json"
 
 def register(parser):
     parser.add_parser("garuda-plan", help="Preview curated Cachy-only Garuda candidates")

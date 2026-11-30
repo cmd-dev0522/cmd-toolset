@@ -19,7 +19,7 @@ except ImportError:
     TEXTUAL = False
 
 ROOT=Path(__file__).resolve().parents[2]
-UI=ROOT/"cmd-toolchain-cachy/classic_ui.py"
+UI=ROOT/"cmd-toolchain/classic/classic_ui.py"
 
 
 class EngineModelV0213Tests(unittest.TestCase):

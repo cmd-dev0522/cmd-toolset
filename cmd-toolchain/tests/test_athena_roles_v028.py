@@ -20,7 +20,7 @@ try:
 except ImportError:
     HAS_TEXTUAL = False
 
-ADAPTER = Path(__file__).resolve().parents[2] / "cmd-toolchain-cachy" / "classic_ui.py"
+ADAPTER = Path(__file__).resolve().parents[2] / "cmd-toolchain" / "classic" / "classic_ui.py"
 
 
 class AthenaRolesModelTests(unittest.TestCase):

@@ -1,9 +1,0 @@
-# cmd-cachyos-stack Garuda policy
-#
-# There is intentionally no blanket Garuda distro-utility allowlist here.
-# The only packages eligible as top-level Garuda installs are application entries
-# in config/packages.json with "garuda_ok": true.
-#
-# Their package dependencies may be resolved during that one temporary Garuda
-# transaction, except the hard-blocked kernel/system-integration classes enforced
-# by cmd_cachy.py. Normal pacman operations keep [garuda] Sync/Search-only.

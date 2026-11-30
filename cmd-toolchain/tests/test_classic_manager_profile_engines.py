@@ -23,8 +23,8 @@ except ModuleNotFoundError as exc:
 else:
     HAS_TEXTUAL = True
 
-ADAPTER = WORKSPACE / "cmd-toolchain-cachy/classic_ui.py"
-LEGACY = WORKSPACE / "cmd-rice-experimental/cmd-cachy-legacy"
+ADAPTER = WORKSPACE / "cmd-toolchain/classic/classic_ui.py"
+LEGACY = WORKSPACE / "cmd-toolchain/vendor/cmd-cachy-legacy"
 
 
 class ProfilePersistence(unittest.TestCase):

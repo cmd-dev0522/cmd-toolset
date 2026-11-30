@@ -15,8 +15,8 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE = ROOT.parent
 sys.path.insert(0, str(ROOT))
-ADAPTER = WORKSPACE / "cmd-toolchain-cachy/classic_ui.py"
-LEGACY = WORKSPACE / "cmd-rice-experimental/cmd-cachy-legacy"
+ADAPTER = WORKSPACE / "cmd-toolchain/classic/classic_ui.py"
+LEGACY = WORKSPACE / "cmd-toolchain/vendor/cmd-cachy-legacy"
 EXPECTED_HASHES = {
     "app.py": "12c59c8bec3ff0b9b603b3758df80761a06a3fa474ff6da998b5fb553d42faec",
     "themes.py": "178f77fa50b818652ca04af1af9a61b4bdc9c412e880796938a078c9e9929afd",

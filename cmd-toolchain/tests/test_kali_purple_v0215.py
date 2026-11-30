@@ -12,7 +12,7 @@ from cmd_toolchain.tui_model import Settings,read_settings,save_settings
 from cmd_toolchain.installation_pipeline import selection_plan,install_selection
 
 ROOT=Path(__file__).resolve().parents[2]
-UI=ROOT/"cmd-toolchain-cachy/classic_ui.py"
+UI=ROOT/"cmd-toolchain/classic/classic_ui.py"
 try:
     from textual.widgets import Checkbox, Select
     TEXTUAL=True

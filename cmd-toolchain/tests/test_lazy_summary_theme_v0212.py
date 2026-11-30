@@ -12,7 +12,7 @@ from cmd_toolchain.extensions import load
 from cmd_toolchain.tui_model import Settings
 from textual.widgets import Checkbox, Input, Select
 
-UI = Path(__file__).resolve().parents[2]/"cmd-toolchain-cachy/classic_ui.py"
+UI = Path(__file__).resolve().parents[2]/"cmd-toolchain/classic/classic_ui.py"
 
 
 class LazySummaryThemeTests(unittest.IsolatedAsyncioTestCase):

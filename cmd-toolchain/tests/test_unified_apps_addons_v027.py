@@ -26,7 +26,7 @@ except ModuleNotFoundError as error:
         raise
     HAS_TEXTUAL = False
 
-ADAPTER = WORKSPACE / "cmd-toolchain-cachy/classic_ui.py"
+ADAPTER = WORKSPACE / "cmd-toolchain/classic/classic_ui.py"
 
 
 class ContainerPlanUnitTests(unittest.TestCase):

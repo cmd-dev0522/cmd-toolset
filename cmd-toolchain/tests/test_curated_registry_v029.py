@@ -21,7 +21,7 @@ from cmd_toolchain.os_detect import current
 from cmd_toolchain.extensions import load
 
 ROOT = Path(__file__).resolve().parents[2]
-ADAPTER = ROOT / "cmd-toolchain-cachy/classic_ui.py"
+ADAPTER = ROOT / "cmd-toolchain/classic/classic_ui.py"
 try:
     from textual.widgets import Checkbox, Select, Static, Input
     HAS_TEXTUAL = True

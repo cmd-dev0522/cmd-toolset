@@ -8,7 +8,7 @@ from cmd_toolchain.kali_purple import load_manifest
 from cmd_toolchain.tui_model import Settings
 
 ROOT=Path(__file__).resolve().parents[2]
-UI=ROOT/"cmd-toolchain-cachy/classic_ui.py"
+UI=ROOT/"cmd-toolchain/classic/classic_ui.py"
 
 class KaliPickerModelTests(unittest.TestCase):
     @classmethod

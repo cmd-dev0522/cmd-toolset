@@ -10,8 +10,8 @@ from textual.widgets import Input, Static, Button
 from cmd_toolchain.tui_textual import ConfirmInstall
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT / "cmd-rice-experimental/cmd-cachy-legacy"))
-sys.path.insert(0,str(ROOT / "cmd-toolchain-cachy"))
+sys.path.insert(0,str(ROOT / "cmd-toolchain/vendor/cmd-cachy-legacy"))
+sys.path.insert(0,str(ROOT / "cmd-toolchain/classic"))
 from cmdtoolkit.tui.themes import PRESETS,textual_theme
 from more_themes import register_extra_themes
 from addon_modal import ConfirmAddonInstall
