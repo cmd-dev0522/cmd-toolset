@@ -1,0 +1,10 @@
+{
+  "name": "cmd-toolset-skill-runtimes",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "rea-agents": "7.0.0",
+    "skills": "1.9.1",
+    "safe-anything": "1.2.0"
+  }
+}

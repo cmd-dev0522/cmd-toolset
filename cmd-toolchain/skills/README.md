@@ -36,9 +36,27 @@ The bundle contains explicit source paths so the same selection can be
 reproduced under other Linux accounts without installing private toolchain copies.
 Activation does not execute third-party code, install dependencies or replace
 existing skills. The documentation-only mode defers script-bearing skills and
-skills with known external tool prerequisites. The declared skill name must
-match its selected name: Matt Pocock's handoff and the separate handoff tracking
-project currently declare the same name, so the latter is deferred rather than
-silently shadowing the former. License evidence is not a legal or security audit.
+skills with known external tool prerequisites. The separate Handoff Tracking skill uses a deterministic local frontmatter alias; the original pinned source stays intact. CLI Anything uses the complete upstream Codex methodology bundle. License evidence is not a legal or security audit.
 Each managed activation has a provenance manifest; status verifies the installed
 files against the original staged content and license evidence.
+
+
+## Optional shared skill runtimes
+
+From a committed maintainer checkout:
+```bash
+./install.sh --with-skill-runtimes
+cmd-toolset-runtime rea --version
+cmd-toolset-runtime safe-anything --version
+cmd-toolset-runtime skills --version
+cmd-toolset-runtime cli-hub --help
+```
+
+The runtime builder uses pinned npm packages with a committed lockfile and
+disabled lifecycle scripts. Understand Anything is fetched at its catalog
+commit, built with frozen pnpm dependencies and no lifecycle hooks, and
+exposed as CMD_TOOLSET_UNDERSTAND_ROOT. Pixi locks PyYAML and CLI Hub.
+Launch your agent under cmd-toolset-runtime for access to these runtimes.
+The optional packages are not installed into users' homes; agent skills
+and user settings remain per-user. Specialized analysis engines, agent
+MCP registration, and application-specific harnesses remain opt-in.

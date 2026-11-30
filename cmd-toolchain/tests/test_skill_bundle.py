@@ -55,3 +55,13 @@ class BundleTests(unittest.TestCase):
         with patch.object(m,"catalog",return_value={"sample":self.source}),patch.object(b,"bundle",return_value=[self.row]):
             self.assertEqual(b.activate(self.home,"agents",{"sample"},True)[0]["status"],"deferred")
             self.assertFalse((self.home/".agents/skills/sample").exists())
+
+    def test_alias_is_deterministic_and_verified(self):
+        stage=self.stage()
+        row=dict(self.row,name="sample-tracking",alias_from="sample")
+        with patch.object(m,"catalog",return_value={"sample":self.source}),patch.object(b,"bundle",return_value=[row]):
+            r=b.activate(self.home,"agents",{"sample-tracking"},False)
+            self.assertEqual(r[0]["status"],"installed")
+            self.assertIn("name: sample-tracking", (Path(r[0]["path"])/"SKILL.md").read_text())
+            self.assertIn("name: sample", (stage/"content/SKILL.md").read_text())
+            self.assertTrue(b.status(self.home,"agents")[0]["installed"])

@@ -5,9 +5,11 @@ platforms = ["linux-64", "linux-aarch64"]
 
 [dependencies]
 python = "3.12.*"
+pyyaml = "6.0.3.*"
 
 [pypi-dependencies]
 cmd-toolset = { path = ".", editable = true, extras = ["tui"] }
+cli-anything-hub = "==0.4.1"
 
 [tasks]
 cli = "cmd-toolset-cli"

@@ -17,3 +17,6 @@ dist/
 *.zip
 secrets/
 node_modules/
+
+**/.skill-runtimes/
+**/node_modules/

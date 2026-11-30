@@ -11,5 +11,9 @@ export RUSTUP_TOOLCHAIN=1.91.1
 rust="$(find "$RUSTUP_HOME/toolchains" -mindepth 1 -maxdepth 1 -type d -name '1.91.1-*' -print -quit)"
 [[ -n "$rust" && -x "$rust/bin/rustc" ]] || { echo "Shared Rust toolchain missing." >&2; exit 1; }
 export PATH="$core/.pixi/envs/default/bin:$data/node/24.22.3/bin:$data/pnpm/10.34.9:$data/pnpm/10.34.9/bin:$rust/bin:$PATH"
+if [[ -f "$core/.skill-runtimes/.ready" ]]; then
+    export PATH="$core/.skill-runtimes/node/node_modules/.bin:$PATH"
+    export CMD_TOOLSET_UNDERSTAND_ROOT="$core/.skill-runtimes/understand"
+fi
 [[ $# -gt 0 ]] || { echo "Usage: cmd-toolset-runtime <command> [args...]"; exit 2; }
 exec "$@"

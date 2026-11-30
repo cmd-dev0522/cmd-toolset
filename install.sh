@@ -7,15 +7,17 @@ prefix=/opt/cmd-toolset
 bin=/usr/local/bin
 mode=install
 test_prefix=false
+with_skill_runtimes=false
 while (($#)); do
     case "$1" in
         --plan) mode=plan ;;
+        --with-skill-runtimes) with_skill_runtimes=true ;;
         --update) mode=update ;;
         --rollback) mode=rollback ;;
         --migrate-user) mode=migrate ;;
         --test-prefix) shift; prefix="${1:?Missing test prefix}"; test_prefix=true ;;
         --help|-h)
-            echo "Usage: ./install.sh [--plan|--update|--rollback|--migrate-user]"
+            echo "Usage: ./install.sh [--plan|--update|--rollback|--migrate-user] [--with-skill-runtimes]"
             echo "Test without system changes: ./install.sh --test-prefix /absolute/temporary/path"
             exit 0 ;;
         *) echo "Unknown option: $1" >&2; exit 2 ;;
@@ -138,6 +140,9 @@ if [[ ! -f "$release/.ready" ]]; then
         pixi run --locked cli version
         pixi run --locked cli catalog list --group security >/dev/null
         pixi run --locked cli kali list >/dev/null
+        if $with_skill_runtimes; then
+            mise exec -- pixi run --locked bash scripts/build-skill-runtimes.sh
+        fi
     )
     # Keep environments at their final path: no relocation of Pixi prefixes.
     find "$release" -type d -exec chmod a+rx {} +
@@ -152,6 +157,10 @@ if [[ ! -f "$release/.ready" ]]; then
         echo "Shared Pixi environment contains private files; refusing publication." >&2; exit 1
     fi
     printf '%s\n' "$sha" >"$release/.ready"
+fi
+if $with_skill_runtimes && [[ ! -f "$release/cmd-toolchain/.skill-runtimes/.ready" ]]; then
+    echo "This release has no built skill runtimes; build a new committed release with --with-skill-runtimes." >&2
+    exit 1
 fi
 # Check collisions before publishing. Never overwrite unrelated commands.
 for name in cmd-toolset cmd-toolset-cli cmd-toolchain cmd-toolset-runtime; do
